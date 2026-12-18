@@ -10,13 +10,13 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Figtree","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 .boot{max-width:1320px;margin:0 auto;padding:40px 20px;font-size:18px}
 .band{background:light-dark(#3b82f6,#1e4fb8);color:#fff;box-shadow:0 6px 24px -12px rgba(37,99,235,.55)}
-.band .in{max-width:1320px;margin:0 auto;padding:22px 20px 26px;display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-end}
-.band h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.05;font-weight:800;color:#fff}
-.band .sub{margin:6px 0 0;opacity:.88;font-size:15px}
-.band .sp{flex:1}
-.band .in{position:relative}
-.band .lng{position:absolute;top:16px;inset-inline-end:20px}
-@media(max-width:640px){.band .lng{position:static;order:-1;width:100%;display:flex;justify-content:flex-end}}
+.band .in{max-width:1320px;margin:0 auto;padding:16px 20px 18px;display:flex;gap:16px 20px;align-items:flex-start;justify-content:space-between}
+.band .main{display:grid;gap:12px;flex:1}
+.band .ant-btn{font-size:13.5px}
+.band h1{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.05;font-weight:800;color:#fff}
+.band .sub{margin:4px 0 0;opacity:.85;font-size:13px}
+.band .lng{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+@media(max-width:640px){.band .in{flex-direction:column;align-items:stretch}.band .lng{order:-1}}
 .band .ant-btn{color:#fff!important;border-color:rgba(255,255,255,.55)!important;background:rgba(255,255,255,.12)!important;font-weight:600}
 .band .ant-btn:hover{background:rgba(255,255,255,.24)!important;border-color:#fff!important}
 .band .ant-btn.new{background:#fff!important;color:#2563eb!important;border-color:#fff!important;font-weight:800}
@@ -269,17 +269,16 @@ function Main({lang,setLang,init,snapRef}){
 
   return html`
   <header class="band"><div class="in">
-    <div class="lng"><${Segmented} value=${lang} onChange=${setLang} options=${[{label:html`<span title="عربي" aria-label="عربي">ع</span>`,value:"ar"},{label:html`<span title="English" aria-label="English">E</span>`,value:"en"}]}/></div>
-    <div><h1>${L("سجل مخالفات بطاقات نول")}</h1><p class="sub">${longDate(td)} · ${L(stat[0])}${stat[1]}</p></div>
-    <span class="sp"></span>
+    <div class="lng"><${Segmented} value=${lang} onChange=${setLang} options=${[{label:html`<span title="عربي" aria-label="عربي">ع</span>`,value:"ar"},{label:html`<span title="English" aria-label="English">E</span>`,value:"en"}]}/>
+      <${Button} size="middle" className="new" icon=${Ico("PlusOutlined")} onClick=${()=>openForm(null)}>${L("مخالفة جديدة")}<//></div>
+    <div class="main"><div><h1>${L("سجل مخالفات بطاقات نول")}</h1><p class="sub">${longDate(td)} · ${L(stat[0])}${stat[1]}</p></div>
     <${Space} wrap size=${8}>
-      <${Button} ghost size="large" icon=${Ico("CopyOutlined")} onClick=${copyWa}>${L("نسخ نص واتساب")}<//>
-      <${Button} ghost size="large" icon=${Ico("FileExcelOutlined")} onClick=${exportX}>${L("تحميل Excel")}<//>
-      ${local?html`<${Button} ghost size="large" icon=${Ico("CloudDownloadOutlined")} onClick=${backup}>${L("نسخة احتياطية")}<//>
-        <${Button} ghost size="large" icon=${Ico("CloudUploadOutlined")} onClick=${()=>impRef.current&&impRef.current.click()}>${L("استيراد")}<//>
+      <${Button} ghost size="middle" icon=${Ico("CopyOutlined")} onClick=${copyWa}>${L("نسخ نص واتساب")}<//>
+      <${Button} ghost size="middle" icon=${Ico("FileExcelOutlined")} onClick=${exportX}>${L("تحميل Excel")}<//>
+      ${local?html`<${Button} ghost size="middle" icon=${Ico("CloudDownloadOutlined")} onClick=${backup}>${L("نسخة احتياطية")}<//>
+        <${Button} ghost size="middle" icon=${Ico("CloudUploadOutlined")} onClick=${()=>impRef.current&&impRef.current.click()}>${L("استيراد")}<//>
         <input type="file" accept=".json,application/json" hidden ref=${impRef} onChange=${e=>{const f=e.target.files[0];e.target.value="";if(f)restore(f)}}/>`:null}
-      <${Button} size="large" className="new" icon=${Ico("PlusOutlined")} onClick=${()=>openForm(null)}>${L("مخالفة جديدة")}<//>
-    <//>
+    <//></div>
   </div></header>
   <main>
     <${Row} gutter=${[12,12]}>${K.map(k=>{const on=k[0]&&st===k[0],red=k[0]==="held";
