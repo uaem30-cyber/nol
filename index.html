@@ -15,6 +15,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Figtree","IBM
 .band .ant-btn{font-size:13.5px}
 .band h1{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.05;font-weight:800;color:#fff}
 .band .sub{margin:4px 0 0;opacity:.85;font-size:13px}
+.util{background:rgba(0,0,0,.14);font-size:12.5px;color:rgba(255,255,255,.9)}
+.util .uin{max-width:1320px;margin:0 auto;padding:4px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.util .ant-segmented{padding:2px!important}
+.util .ant-segmented-item-label{font-size:11.5px;min-height:20px;line-height:20px;padding:0 9px;font-weight:600}
 .band .lng{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
 @media(max-width:640px){.band .in{flex-direction:column;align-items:stretch}.band .lng{order:-1}}
 .band .ant-btn{color:#fff!important;border-color:rgba(255,255,255,.55)!important;background:rgba(255,255,255,.12)!important;font-weight:600}
@@ -268,10 +272,11 @@ function Main({lang,setLang,init,snapRef}){
   const card={styles:{body:{padding:16}}};
 
   return html`
-  <header class="band"><div class="in">
-    <div class="lng"><${Segmented} value=${lang} onChange=${setLang} options=${[{label:html`<span title="عربي" aria-label="عربي">ع</span>`,value:"ar"},{label:html`<span title="English" aria-label="English">E</span>`,value:"en"}]}/>
-      <${Button} size="middle" className="new" icon=${Ico("PlusOutlined")} onClick=${()=>openForm(null)}>${L("مخالفة جديدة")}<//></div>
-    <div class="main"><div><h1>${L("سجل مخالفات بطاقات نول")}</h1><p class="sub">${longDate(td)} · ${L(stat[0])}${stat[1]}</p></div>
+  <header class="band"><div class="util"><div class="uin"><span>${longDate(td)}</span>
+    <${Segmented} size="small" value=${lang} onChange=${setLang} options=${[{label:html`<span title="عربي" aria-label="عربي">ع</span>`,value:"ar"},{label:html`<span title="English" aria-label="English">E</span>`,value:"en"}]}/></div></div>
+  <div class="in">
+    <div class="lng"><${Button} size="middle" className="new" icon=${Ico("PlusOutlined")} onClick=${()=>openForm(null)}>${L("مخالفة جديدة")}<//></div>
+    <div class="main"><div><h1>${L("سجل مخالفات بطاقات نول")}</h1><p class="sub">${L(stat[0])}${stat[1]}</p></div>
     <${Space} wrap size=${8}>
       <${Button} ghost size="middle" icon=${Ico("CopyOutlined")} onClick=${copyWa}>${L("نسخ نص واتساب")}<//>
       <${Button} ghost size="middle" icon=${Ico("FileExcelOutlined")} onClick=${exportX}>${L("تحميل Excel")}<//>
