@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سجل مخالفات بطاقات نول</title>
+<meta name="claude:search" content="A dashboard for Nol card violations built with Ant Design: a blue header band with white buttons, statistic cards for held and received cards, a monthly bar chart, an ageing chart for held cards and a list of repeat employees, above a searchable, paginated table. Each case holds a file location code such as A1, employee, card number and type, owner and user with their IDs, violation and received dates, remarks and attached violation papers; a drawer form adds and edits cases. It switches between Arabic and English, copies WhatsApp text and downloads Excel. Also called a Nol card log or fare card confiscation tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0e1116);--ink:light-dark(#14171c,#e9ecf1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Figtree","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.boot{max-width:1320px;margin:0 auto;padding:40px 20px;font-size:18px}
+.band{background:light-dark(#0a5cff,#0b3d9e);color:#fff}
+.band .in{max-width:1320px;margin:0 auto;padding:22px 20px 26px;display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-end}
+.band h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.05;font-weight:800;color:#fff}
+.band .sub{margin:6px 0 0;opacity:.88;font-size:15px}
+.band .sp{flex:1}
+.band .ant-btn{color:#fff!important;border-color:rgba(255,255,255,.55)!important;background:rgba(255,255,255,.12)!important;font-weight:600}
+.band .ant-btn:hover{background:rgba(255,255,255,.24)!important;border-color:#fff!important}
+.band .ant-btn.new{background:#fff!important;color:#0a5cff!important;border-color:#fff!important;font-weight:800}
+.band .ant-btn.new:hover{background:#e8efff!important}
+.band .ant-segmented{background:rgba(255,255,255,.15)!important;padding:3px}
+.band .ant-segmented-item{color:#fff!important}
+.band .ant-segmented-item-selected,.band .ant-segmented-thumb{background:#fff!important}
+.band .ant-segmented-item-selected{color:#0a5cff!important;font-weight:700}
+main{max-width:1320px;margin:0 auto;padding:20px;display:grid;gap:18px}
+.kpi{cursor:pointer;height:100%}
+.kpi.sel{outline:3px solid #0a5cff;outline-offset:-1px}
+.vbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:160px}
+.vb{display:grid;grid-template-rows:auto 1fr auto;height:100%;text-align:center;gap:4px;font-size:12.5px}
+.vb b{font-size:14px}.vb i{display:block;align-self:end;border-radius:6px 6px 0 0;min-height:3px}
+.hb{display:grid;grid-template-columns:7em 1fr 2em;gap:8px;align-items:center;font-size:13.5px}
+.hb .tr{height:12px;border-radius:6px;overflow:hidden}.hb .tr i{display:block;height:100%;border-radius:6px}
+.hb b{text-align:end;font-variant-numeric:tabular-nums}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.loc{font-weight:800;font-size:17px;color:#0a5cff;direction:ltr;unicode-bidi:isolate}
+.nm{font-weight:600;display:block;direction:ltr;text-align:start}
+.s{display:block;opacity:.65;font-size:12.5px;direction:ltr;text-align:start}
+.ant-table-tbody tr{cursor:pointer}
+#loc{font-weight:800;font-size:20px;color:#0a5cff;text-transform:uppercase}
+@media(max-width:600px){main{padding:12px}}
+</style></head><body>
+<div id="root"><p class="boot">جاري تحميل السجل…</p></div>
+
+<script>
+window.__libs=(async()=>{
+  const J="https://cdn.jsdelivr.net/npm/",U="https://unpkg.com/",C="https://cdnjs.cloudflare.com/ajax/libs/";
+  const LIBS=[
+    ["React",[C+"react/18.3.1/umd/react.production.min.js",J+"react@18.3.1/umd/react.production.min.js",U+"react@18.3.1/umd/react.production.min.js"]],
+    ["ReactDOM",[C+"react-dom/18.3.1/umd/react-dom.production.min.js",J+"react-dom@18.3.1/umd/react-dom.production.min.js",U+"react-dom@18.3.1/umd/react-dom.production.min.js"]],
+    ["dayjs",[C+"dayjs/1.11.13/dayjs.min.js",J+"dayjs@1.11.13/dayjs.min.js",U+"dayjs@1.11.13/dayjs.min.js"]],
+    ["antd",[J+"antd@5.22.7/dist/antd-with-locales.min.js",U+"antd@5.22.7/dist/antd-with-locales.min.js"]],
+    ["icons",[J+"@ant-design/icons@5.5.2/dist/index.umd.min.js",U+"@ant-design/icons@5.5.2/dist/index.umd.min.js"]],
+    ["htm",[J+"htm@3.1.1/dist/htm.umd.js",U+"htm@3.1.1/dist/htm.umd.js"]],
+    ["XLSX",[J+"xlsx-js-style@1.2.0/dist/xlsx.bundle.js",U+"xlsx-js-style@1.2.0/dist/xlsx.bundle.js"]]];
+  const amd=window.define,failed=[];
+  for(const[g,urls]of LIBS){for(const u of urls){if(window[g])break;
+    try{window.define=undefined}catch(e){}
+    try{await new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}catch(e){}}
+    if(!window[g])failed.push(g)}
+  try{window.define=amd}catch(e){}
+  return failed})();
+</script>
+<script>
+window.__libs.then(failed=>{
+const fatal=failed.filter(g=>g!=="XLSX");
+if(fatal.length){document.getElementById("root").innerHTML='<p class="boot">تعذّر تحميل المكتبات: '+fatal.join(", ")+' — حدّث الصفحة.<br>Couldn\'t load: '+fatal.join(", ")+' — please reload.</p>'}else{
+const {createElement,useState,useEffect,useMemo,useRef}=React;
+const html=htm.bind(createElement);
+const {ConfigProvider,theme,App,Button,Card,Statistic,Row,Col,Table,Tag,Input,Segmented,DatePicker,Select,Drawer,Form,Space,Popconfirm,Upload,Modal,List,AutoComplete,Flex,Typography,Alert,Progress}=antd;
+const IC=window.icons||{};const Ico=n=>IC[n]?html`<${IC[n]}/>`:null;
+const LOCALES={ar:antd.locales&&antd.locales.ar_EG,en:antd.locales&&antd.locales.en_US};
+const FONT='"Figtree","IBM Plex Sans Arabic",system-ui,sans-serif';
+
+const EN={"سجل مخالفات بطاقات نول":"Nol Card Violations Register","جاري التحميل…":"Loading…","نسخ نص واتساب":"Copy WhatsApp text","تحميل Excel":"Download Excel","مخالفة جديدة":"New violation",
+"المخالفات آخر ٦ شهور":"Violations, last 6 months","مدة حجز البطايق":"How long cards are held","البطايق اللي ما انستلمت للحين، حسب عدد الأيام":"Cards not yet received, by days held","الموظفين المكررين":"Repeat employees","أكثر من مخالفة وحدة":"More than one violation","ما في موظف مكرر":"No repeat employees",
+"بحث بالاسم، الرقم الوظيفي، رقم البطاقة، الهوية أو المكان…":"Search by name, employee no., card no., ID or location…","الكل":"All","محجوزة":"Held","محجوزة +30 يوم":"Held 30+ days","مستلمة":"Received",
+"الأحدث أولاً":"Newest first","الأقدم أولاً":"Oldest first","حسب مكان البطاقة":"By card location","الأطول حجزاً":"Longest held",
+"المكان":"Location","الموظف":"Employee","بطاقة نول":"Nol card","صاحب البطاقة":"Card owner","مستخدم البطاقة":"Card user","تاريخ المخالفة":"Violation date","الحالة":"Status","الأوراق":"Papers","ملاحظات":"Remarks",
+"إجمالي المخالفات":"Total violations","محجوزة الحين":"Held now","هالشهر":"This month","متوسط أيام الحجز":"Avg. days held","محجوزة أكثر من 30 يوم":"Held over 30 days","يوم":"days","من اليوم":"since today","يوم واحد":"1 day","للبطايق المستلمة":"for received cards","تحتاج متابعة":"need follow-up",
+"مخالفة":"violation(s)","من أصل":"of","إضافة مخالفة":"Add violation","مدخل البيانات":"Data entered by","اسم المسؤول":"Supervisor name","الرقم الوظيفي":"Employee no.","مكان البطاقة في الفايل":"Card location in file",
+"يتعبى تلقائياً بالرقم التالي، وتقدر تغيّره (مثلاً B1 لفايل جديد).":"Filled automatically with the next number; you can change it (e.g. B1 for a new file).","رقم الموظف":"Employee no.","يكمّل الاسم تلقائياً":"Fills the name automatically","اسم الموظف":"Employee name",
+"بيانات بطاقة نول":"Nol card details","رقم بطاقة نول":"Nol card no.","نوع البطاقة":"Card type","نوع الوثيقة":"Document type","رقم هوية / جواز صاحب البطاقة":"Owner ID / Passport no.","رقم هوية المستخدم":"User ID no.",
+"التواريخ":"Dates","تاريخ استلام البطاقة":"Card received date","اترك تاريخ الاستلام فاضي إذا البطاقة ما انستلمت بعد.":"Leave the received date empty if the card hasn't been received yet.",
+"أوراق المخالفة":"Violation papers","إضافة صورة أو PDF":"Add photo or PDF","تقدر تصوّر الورقة بالجوال مباشرة أو تختار صورة/PDF. تنحفظ مع المخالفة لما تضغط إضافة.":"Take a photo of the paper with your phone or choose an image/PDF. It's saved with the violation when you press Add.",
+"إضافة للسجل":"Add to register","إلغاء":"Cancel","انسخ النص من المربع":"Copy the text from the box","إغلاق":"Close",
+" مستخدم لبطاقة ":" is already used for the card of ","المكان ":"Location ","متأكد تحذف هذي المخالفة؟":"Delete this violation?","نعم، احذف":"Yes, delete","لا":"No","حذف":"Delete","تم استلام البطاقة اليوم":"Card received today",
+"تعديل: ":"Edit: ","حفظ التعديل":"Save changes","من":"From","إلى":"To",
+"اختر تاريخ المخالفة":"Choose the violation date","اكتب اسم المسؤول":"Enter the supervisor name","اكتب الرقم الوظيفي":"Enter the employee no.","اكتب اسم المسؤول والرقم الوظيفي أول":"Enter the supervisor name and employee no. first","اكتب اسم الموظف":"Enter the employee name","اكتب رقم بطاقة نول":"Enter the Nol card no.","اكتب مكان البطاقة في الفايل":"Enter the card location in the file",
+"التحميل بطيء…":"Loading slowly…","التنزيل غير متاح هنا":"Download isn't available here","الملف كبير جداً":"The file is too large","الملف لازم يكون صورة أو PDF":"The file must be an image or PDF","انتظر شوي، جاري تحميل السجل":"Please wait, loading the register",
+"تاريخ الاستلام قبل تاريخ المخالفة!":"The received date is before the violation date!","تعذّر التحميل":"Couldn't load","تعذّر تحميل مكتبة Excel":"Couldn't load the Excel library","تعذّر حفظ الملف":"Couldn't save the file","تعذّر رفع الأوراق، حاول مرة ثانية":"Couldn't upload the papers, please try again",
+"تم الحذف":"Deleted","تم النسخ — الصقه في واتساب":"Copied — paste it in WhatsApp","تم تسجيل الاستلام":"Marked as received","تم حفظ التعديل":"Changes saved","تم حفظ الملف":"File saved","تمت إضافة ":"Added ","جاري الحفظ…":"Saving…","جاري رفع الأوراق…":"Uploading papers…",
+"رفع الأوراق متاح لصاحب السجل فقط.":"Only the register owner can upload papers.",
+"لا توجد مخالفات مسجلة بعد — اضغط «مخالفة جديدة»":"No violations yet — press “New violation”","لا توجد نتائج مطابقة":"No matching results","لم يُحذف — ":"Not deleted — ","لم يُحفظ — ":"Not saved — ","ما في بيانات":"No data","محفوظ على هذا الجهاز":"Saved on this device","محفوظ ✓":"Saved ✓","نوع الملف غير مدعوم":"File type not supported","نسخة احتياطية":"Backup","استيراد":"Import","تم استيراد ":"Imported ","الملف مو نسخة احتياطية صحيحة":"This file isn't a valid backup"};
+let cur="ar";const L=s=>cur==="en"&&EN[s]!=null?EN[s]:s;
+const MAR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],MEN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const fmt=iso=>{if(!iso)return"";const[y,m,d]=iso.split("-");return d+"/"+m+"/"+y};
+const longDate=iso=>{const[y,m,d]=iso.split("-").map(Number);return cur==="en"?d+" "+MEN[m-1]+" "+y:d+" "+MAR[m-1]+" "+y};
+const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+const heldDays=r=>r.recvDate||!r.violDate?null:days(r.violDate,today());
+const normLoc=v=>String(v||"").toUpperCase().replace(/[\s-]+/g,"");
+const locKey=v=>{const m=normLoc(v).match(/^([A-Z]+)(\d+)$/);return m?[m[1].length,m[1],+m[2]]:[99,normLoc(v),0]};
+function nextLoc(recs){let Lt="A",n=0;recs.forEach(r=>{const m=normLoc(r.loc).match(/^([A-Z]+)(\d+)$/);if(!m)return;const l=m[1],k=+m[2];
+  if(l.length>Lt.length||(l.length===Lt.length&&l>Lt)){Lt=l;n=k}else if(l===Lt&&k>n)n=k});return Lt+(n+1)}
+// ---- on-device papers (IndexedDB), used when the page runs outside claude.ai
+const idb={p:null,open(){return this.p||(this.p=new Promise((ok,no)=>{const r=indexedDB.open("nol_docs",1);r.onupgradeneeded=()=>r.result.createObjectStore("b");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
+  async tx(mode,fn){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction("b",mode),req=fn(t.objectStore("b"));t.oncomplete=()=>ok(req&&req.result);t.onerror=()=>no(t.error)})}};
+const blobUrls=new Map();
+const docUrl=id=>blobUrls.get(id)||"/_blob/"+id;
+const localAssets={
+  async put(id,blob){await idb.tx("readwrite",s=>s.put(blob,id));const u=blobUrls.get(id);if(u)URL.revokeObjectURL(u);blobUrls.set(id,URL.createObjectURL(blob))},
+  async upload(b,o){const id="L"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),type=(o&&o.type)||b.type||"";await this.put(id,new Blob([b],{type}));return{id,contentType:type}},
+  async delete(id){await idb.tx("readwrite",s=>s.delete(id));const u=blobUrls.get(id);if(u){URL.revokeObjectURL(u);blobUrls.delete(id)}},
+  get(id){return idb.tx("readonly",s=>s.get(id))},
+  async loadAll(){const keys=await idb.tx("readonly",s=>s.getAllKeys());for(const k of keys){if(blobUrls.has(k))continue;const b=await this.get(k);if(b)blobUrls.set(k,URL.createObjectURL(b))}}};
+function saveBlob(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+const toDataUrl=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(b)});
+
+const F=["loc","empNo","empName","nolNo","nolType","owner","idType","idNo","cardUser","userIdNo","violDate","recvDate","notes"];
+const DATES=["violDate","recvDate"];
+const toForm=v=>{const o={...v};DATES.forEach(k=>o[k]=v[k]?dayjs(v[k]):null);return o};
+const fromForm=v=>{const o={...v};DATES.forEach(k=>o[k]=v[k]&&v[k].format?v[k].format("YYYY-MM-DD"):(typeof v[k]==="string"?v[k]:""));return o};
+
+function filterList(recs,q,st,range,sort){q=q.trim().toLowerCase();const[a,b]=range||[];
+  const out=recs.filter(r=>{const hd=heldDays(r);if(st==="held"&&r.recvDate)return false;if(st==="old"&&!(hd!=null&&hd>30))return false;if(st==="done"&&!r.recvDate)return false;
+    if(a&&(r.violDate||"")<a)return false;if(b&&(r.violDate||"")>b)return false;
+    if(q&&![r.loc,r.empNo,r.empName,r.nolNo,r.idNo,r.owner,r.cardUser,r.userIdNo,r.notes].join(" ").toLowerCase().includes(q))return false;return true});
+  const cmpLoc=(x,y)=>{const p=locKey(x.loc),k=locKey(y.loc);return p[0]-k[0]||String(p[1]).localeCompare(String(k[1]))||p[2]-k[2]};
+  out.sort(sort==="old"?(x,y)=>(x.violDate||"").localeCompare(y.violDate||""):sort==="loc"?cmpLoc:sort==="long"?(x,y)=>(heldDays(y)??-1)-(heldDays(x)??-1)
+    :(x,y)=>(y.violDate||"").localeCompare(x.violDate||"")||(y.at||"").localeCompare(x.at||""));return out}
+
+async function shrink(f){if(!/^image\/(jpeg|png|webp)/.test(f.type))return f;try{const bm=await createImageBitmap(f);const m=Math.min(1,2000/Math.max(bm.width,bm.height));
+  if(m===1&&f.size<1.5e6)return f;const c=document.createElement("canvas");c.width=Math.round(bm.width*m);c.height=Math.round(bm.height*m);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(b=>r(b||f),"image/jpeg",.85))}catch(e){return f}}
+
+function waText(list,rp){let t=`*Nol Card Violations — ${fmt(today())}*\n`;list.forEach((r,i)=>{t+=`${i+1}. ${r.loc?"["+r.loc+"] ":""}${r.empName} (${r.empNo}) — Nol ${r.nolNo}${r.nolType?" "+r.nolType:""} — Owner: ${r.owner||"-"} — ${r.idType==="Passport"?"PP":"EID"} ${r.idNo||"-"} — User: ${r.cardUser||"-"}${r.userIdNo?" (ID "+r.userIdNo+")":""} — Violation ${fmt(r.violDate)} — ${r.recvDate?"Received "+fmt(r.recvDate):"HELD "+(heldDays(r)??"")+" days"}\n`});
+  if(rp&&rp.name)t+=`\nPrepared by: ${rp.name}${rp.id?" ("+rp.id+")":""}`;return t.trim()}
+
+const HEAD=["S.No","File Loc.","Emp No.","Employee Name","Nol Card No.","Card Type","Card Owner","Owner ID / PP","Card User","User ID","Violation Date","Card Received","Days","Papers","Remarks"];
+function excelData(list){const N=HEAD.length,thin={style:"thin",color:{rgb:"000000"}},B={top:thin,bottom:thin,left:thin,right:thin};
+  const base={font:{name:"Arial",sz:10},alignment:{horizontal:"center",vertical:"center",wrapText:true},border:B};
+  const fill=(c,x)=>({...base,...(x||{}),fill:{patternType:"solid",fgColor:{rgb:c}}});
+  const aoa=[],sty=[];const t=Array(N).fill("");t[0]="Nol Card Violations Register — "+fmt(today());aoa.push(t);sty.push(Array(N).fill(fill("C8102E",{font:{name:"Arial",sz:12,bold:true,color:{rgb:"FFFFFF"}}})));
+  aoa.push(HEAD);sty.push(Array(N).fill(fill("F2F2F2",{font:{name:"Arial",sz:10,bold:true}})));
+  list.forEach((r,i)=>{const hd=heldDays(r);aoa.push([i+1,r.loc,r.empNo,r.empName,r.nolNo,r.nolType,r.owner,(r.idType==="Passport"?"PP ":"")+(r.idNo||""),r.cardUser,r.userIdNo,fmt(r.violDate),r.recvDate?fmt(r.recvDate):"Held",r.recvDate&&r.violDate?days(r.violDate,r.recvDate):hd??"",(r.docs||[]).length||"",r.notes]);
+    const s=Array(N).fill(base);s[1]=fill("DDEBF7",{font:{name:"Arial",sz:11,bold:true}});s[3]=fill("FFFF00",{alignment:{horizontal:"left",vertical:"center"}});s[4]=fill("C6E0B4");
+    s[11]=r.recvDate?fill("C6EFCE",{font:{name:"Arial",sz:10,color:{rgb:"006100"}}}):fill("FFC7CE",{font:{name:"Arial",sz:10,bold:true,color:{rgb:"9C0006"}}});sty.push(s)});
+  const ws=XLSX.utils.aoa_to_sheet(aoa);aoa.forEach((row,ri)=>row.forEach((v,ci)=>{const a=XLSX.utils.encode_cell({r:ri,c:ci});if(!ws[a])ws[a]={t:"s",v:""};ws[a].s=sty[ri][ci]}));
+  ws["!merges"]=[{s:{r:0,c:0},e:{r:0,c:N-1}}];ws["!cols"]=[6,10,12,30,20,14,26,22,26,22,15,15,8,8,30].map(w=>({wch:w}));ws["!rows"]=[{hpt:22},{hpt:20}];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Nol Violations");return new Uint8Array(XLSX.write(wb,{type:"array",bookType:"xlsx"}))}
+
+function StatusTag({r}){const hd=heldDays(r);
+  if(r.recvDate)return html`<${Tag} color="success" bordered=${false}>${L("مستلمة")} · <span class="ltr">${fmt(r.recvDate)}</span><//>`;
+  return html`<${Tag} color=${hd>30?"#e6261f":"error"} bordered=${false}>${L("محجوزة")}${hd==null?"":hd<=0?" · "+L("من اليوم"):hd===1?" · "+L("يوم واحد"):" · "+hd+" "+L("يوم")}<//>`}
+
+function useDark(){const get=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};
+  const[d,setD]=useState(get);useEffect(()=>{const mq=matchMedia("(prefers-color-scheme: dark)"),f=()=>setD(get());mq.addEventListener("change",f);
+    const mo=new MutationObserver(f);mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});return()=>{mq.removeEventListener("change",f);mo.disconnect()}},[]);return d}
+
+function Main({lang,setLang,init,snapRef}){
+  const {message}=App.useApp();const {token}=theme.useToken();
+  const[recs,setRecs]=useState([]);const[ready,setReady]=useState(false);const[stat,setStat]=useState(["جاري التحميل…",""]);
+  const[q,setQ]=useState(init.q||"");const[st,setSt]=useState(init.st||"");const[range,setRange]=useState(init.range||null);const[sort,setSort]=useState(init.sort||"new");
+  const[open,setOpen]=useState(false);const[editId,setEditId]=useState(null);const[files,setFiles]=useState([]);const[busy,setBusy]=useState(false);const[cp,setCp]=useState(null);
+  const[hasAssets,setHasAssets]=useState(true);const[local,setLocal]=useState(false);const[form]=Form.useForm();const store=useRef({db:null,assets:null}).current;const restored=useRef(false);const impRef=useRef(null);
+  const status=(k,x)=>setStat([k,x||""]);
+
+  useEffect(()=>{let un;(async()=>{
+    try{store.db=window.claude?await window.claude.use("db"):null}catch(e){store.db=null}
+    try{store.assets=window.claude?await window.claude.use("assets"):null}catch(e){store.assets=null}
+    if(!window.claude){setLocal(true);try{await localAssets.loadAll();store.assets=localAssets}catch(e){store.assets=null}}
+    setHasAssets(!!store.assets);
+    if(store.db){const tm=setTimeout(()=>status("التحميل بطيء…"),1e4);
+      un=store.db.collection("nol").onSnapshot(qs=>{clearTimeout(tm);setRecs(qs.docs.map(d=>({...d.data()})));setReady(true);status("محفوظ ✓")},()=>{clearTimeout(tm);status("تعذّر التحميل")})}
+    else{setRecs(ls.get("nol_recs")||[]);setReady(true);status("محفوظ على هذا الجهاز")}})();
+    return()=>{if(typeof un==="function")un()}},[]);
+
+  const list=useMemo(()=>filterList(recs,q,st,range,sort),[recs,q,st,range,sort]);
+  const listRef=useRef(list);listRef.current=list;
+  useEffect(()=>{const f=e=>e.detail.setRows("#tbl",listRef.current.map(r=>({[L("المكان")]:r.loc,[L("الموظف")]:r.empName+" "+(r.empNo||""),[L("بطاقة نول")]:r.nolNo+" "+(r.nolType||""),[L("صاحب البطاقة")]:(r.owner||"")+" "+(r.idNo||""),[L("مستخدم البطاقة")]:(r.cardUser||"")+" "+(r.userIdNo||""),[L("تاريخ المخالفة")]:fmt(r.violDate),[L("الحالة")]:r.recvDate?"Received "+fmt(r.recvDate):"Held",[L("ملاحظات")]:r.notes||""})));
+    addEventListener("claude:export",f);return()=>removeEventListener("claude:export",f)},[]);
+
+  snapRef.current=()=>({lang,q,st,range,sort,open,editId,values:open?fromForm(form.getFieldsValue(true)):null});
+
+  function openForm(id,draft){const r=id?recs.find(x=>x.id===id):null;if(id&&!r)return;const resp=ls.get("nol_resp")||{};
+    const base=r?{...r}:{idType:"Emirates ID",violDate:today(),loc:nextLoc(recs)};
+    form.resetFields();form.setFieldsValue(toForm({...base,idType:base.idType||"Emirates ID",rName:resp.name||"",rId:resp.id||"",...(draft||{})}));
+    setFiles((r?.docs||[]).map(d=>({uid:"o-"+d.id,name:d.name||"PDF",status:"done",url:docUrl(d.id),thumbUrl:/^image/.test(d.type||"")?docUrl(d.id):undefined,doc:d})));
+    setEditId(id||null);setOpen(true)}
+  function closeForm(){setOpen(false);setEditId(null)}
+  useEffect(()=>{if(ready&&!restored.current){restored.current=true;if(init.open)openForm(init.editId,init.values)}},[ready]);
+
+  async function save(r){const i=recs.findIndex(x=>x.id===r.id),next=recs.slice();if(i>=0)next[i]=r;else next.push(r);setRecs(next);status("جاري الحفظ…");
+    if(store.db){try{await store.db.doc("nol/"+r.id).set(r);status("محفوظ ✓")}catch(e){status("لم يُحفظ — ",e.message||e.code)}}else{ls.set("nol_recs",next);status("محفوظ على هذا الجهاز")}}
+  async function remove(r){const next=recs.filter(x=>x.id!==r.id);setRecs(next);closeForm();message.success(L("تم الحذف"));if(store.assets)(r.docs||[]).forEach(d=>store.assets.delete(d.id).catch(()=>{}));
+    if(store.db){try{await store.db.doc("nol/"+r.id).delete();status("محفوظ ✓")}catch(e){status("لم يُحذف — ",e.message||e.code)}}else ls.set("nol_recs",next)}
+
+  async function onFinish(v){if(!ready){message.warning(L("انتظر شوي، جاري تحميل السجل"));return}
+    const resp={name:String(v.rName||"").trim(),id:String(v.rId||"").trim()};ls.set("nol_resp",resp);
+    const old=editId?recs.find(x=>x.id===editId):null,fv=fromForm(v);
+    const r={id:old?old.id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:old?.at||new Date().toISOString(),by:resp};
+    F.forEach(f=>r[f]=String(fv[f]??"").trim());r.loc=normLoc(r.loc);
+    const kept=files.filter(f=>f.doc).map(f=>f.doc),fresh=files.filter(f=>!f.doc&&f.originFileObj),gone=(old?.docs||[]).filter(d=>!kept.some(k=>k.id===d.id));
+    let up=[];if(fresh.length){if(!store.assets){message.error(L("رفع الأوراق متاح لصاحب السجل فقط."));return}
+      setBusy(true);status("جاري رفع الأوراق…");
+      try{for(const f of fresh){const b=await shrink(f.originFileObj),t=b.type||f.type;const res=await store.assets.upload(b,t?{type:t}:undefined);up.push({id:res.id,name:f.name,type:res.contentType})}}
+      catch(err){setBusy(false);status("");message.error(err&&err.code==="too_large"?L("الملف كبير جداً"):err&&err.code==="unsupported_type"?(err.message||L("نوع الملف غير مدعوم")):L("تعذّر رفع الأوراق، حاول مرة ثانية"));return}}
+    setBusy(false);r.docs=[...kept,...up];await save(r);if(store.assets)gone.forEach(d=>store.assets.delete(d.id).catch(()=>{}));
+    message.success(old?L("تم حفظ التعديل"):L("تمت إضافة ")+r.empName);closeForm()}
+
+  async function markReceived(){const r=recs.find(x=>x.id===editId);if(!r)return;
+    try{await form.validateFields(["rName","rId"])}catch(e){message.warning(L("اكتب اسم المسؤول والرقم الوظيفي أول"));return}
+    const by={name:form.getFieldValue("rName").trim(),id:form.getFieldValue("rId").trim()};ls.set("nol_resp",by);
+    await save({...r,recvDate:today(),by});form.setFieldValue("recvDate",dayjs());message.success(L("تم تسجيل الاستلام"))}
+
+  async function copyWa(){if(!list.length){message.info(L("ما في بيانات"));return}const t=waText(list,ls.get("nol_resp"));
+    try{await navigator.clipboard.writeText(t);message.success(L("تم النسخ — الصقه في واتساب"))}catch(e){setCp(t)}}
+  async function backup(){if(!recs.length){message.info(L("ما في بيانات"));return}const docs={};
+    for(const r of recs)for(const d of r.docs||[]){if(docs[d.id])continue;try{const b=await localAssets.get(d.id);if(b)docs[d.id]=await toDataUrl(b)}catch(e){}}
+    saveBlob("Nol_Backup_"+today()+".json",new Blob([JSON.stringify({app:"nol",v:1,at:new Date().toISOString(),recs,docs})],{type:"application/json"}));message.success(L("تم حفظ الملف"))}
+  async function restore(file){try{const j=JSON.parse(await file.text());if(!j||!Array.isArray(j.recs))throw 0;
+      for(const[id,u]of Object.entries(j.docs||{})){try{await localAssets.put(id,await (await fetch(u)).blob())}catch(e){}}
+      const m=new Map(recs.map(r=>[r.id,r]));j.recs.forEach(r=>{if(r&&r.id)m.set(r.id,r)});const next=[...m.values()];setRecs(next);ls.set("nol_recs",next);
+      message.success(L("تم استيراد ")+j.recs.length+" "+L("مخالفة"))}catch(e){message.error(L("الملف مو نسخة احتياطية صحيحة"))}}
+  async function exportX(){if(typeof XLSX==="undefined"){message.error(L("تعذّر تحميل مكتبة Excel"));return}const data=excelData(list);
+    let dl=null;try{dl=window.claude?await window.claude.use("downloads"):null}catch(e){}
+    if(!dl){if(window.claude){message.warning(L("التنزيل غير متاح هنا"));return}
+      saveBlob("Nol_Violations_"+today()+".xlsx",new Blob([data],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));message.success(L("تم حفظ الملف"));return}
+    try{await dl.save({filename:"Nol_Violations_"+today()+".xlsx",data});message.success(L("تم حفظ الملف"))}catch(e){if(e&&e.code!=="declined")message.error(L("تعذّر حفظ الملف"))}}
+
+  // ---- stats
+  const td=today(),ym=td.slice(0,7),held=recs.filter(r=>!r.recvDate),old=held.filter(r=>heldDays(r)>30);
+  const rec=recs.filter(r=>r.recvDate&&r.violDate),avg=rec.length?Math.round(rec.reduce((s,r)=>s+days(r.violDate,r.recvDate),0)/rec.length):null;
+  const K=[["held","محجوزة الحين",held.length,old.length?old.length+" "+L("تحتاج متابعة"):""],["","إجمالي المخالفات",recs.length,""],["done","مستلمة",recs.length-held.length,""],
+    ["old","محجوزة أكثر من 30 يوم",old.length,""],["","هالشهر",recs.filter(r=>(r.violDate||"").startsWith(ym)).length,""],["","متوسط أيام الحجز",avg??"—",avg!=null?L("للبطايق المستلمة"):""]];
+  const KC={held:"#e6261f",done:"#00a05a",old:"#d48c00"};
+  const now=new Date(),ms=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);ms.push({k:d.getFullYear()+"-"+pad(d.getMonth()+1),m:d.getMonth(),n:0})}
+  recs.forEach(r=>{const x=ms.find(m=>(r.violDate||"").startsWith(m.k));if(x)x.n++});const mx=Math.max(1,...ms.map(m=>m.n));
+  const BK=[["0–7",0,7,"#00a05a"],["8–30",8,30,"#ffb400"],["31–90",31,90,"#e6261f"],["+90",91,1e9,"#a5141a"]];
+  const cnt=BK.map(b=>held.filter(r=>{const h=heldDays(r)??0;return h>=b[1]&&h<=b[2]}).length),hm=Math.max(1,...cnt);
+  const g={};recs.forEach(r=>{const k=(r.empNo||r.empName||"").trim().toLowerCase();if(!k)return;(g[k]=g[k]||{n:0,name:r.empName,no:r.empNo}).n++});
+  const top=Object.values(g).filter(x=>x.n>1).sort((a,b)=>b.n-a.n).slice(0,5);
+  const emps=useMemo(()=>{const o={};recs.forEach(r=>{if(r.empNo)o[r.empNo]=r.empName});return o},[recs]);
+
+  const cols=[
+    {title:L("المكان"),dataIndex:"loc",width:80,render:v=>html`<span class="loc">${v||"—"}</span>`},
+    {title:L("الموظف"),key:"emp",render:(_,r)=>html`<span class="nm">${r.empName}</span><span class="s">${r.empNo}</span>`},
+    {title:L("بطاقة نول"),key:"nol",render:(_,r)=>html`<span class="ltr">${r.nolNo}</span><span class="s">${r.nolType}</span>`},
+    {title:L("صاحب البطاقة"),key:"own",responsive:["md"],render:(_,r)=>html`<span class="nm">${r.owner}</span><span class="s">${r.idNo?(r.idType==="Passport"?"PP ":"EID ")+r.idNo:""}</span>`},
+    {title:L("مستخدم البطاقة"),key:"usr",responsive:["lg"],render:(_,r)=>html`<span class="nm">${r.cardUser}</span><span class="s">${r.userIdNo?"ID "+r.userIdNo:""}</span>`},
+    {title:L("تاريخ المخالفة"),dataIndex:"violDate",width:120,render:v=>html`<span class="ltr">${fmt(v)}</span>`},
+    {title:L("الحالة"),key:"st",render:(_,r)=>html`<${StatusTag} r=${r}/>`},
+    {title:L("الأوراق"),key:"docs",width:80,responsive:["lg"],render:(_,r)=>(r.docs||[]).length?html`<span>${Ico("PaperClipOutlined")} ${r.docs.length}</span>`:""},
+    {title:L("ملاحظات"),dataIndex:"notes",responsive:["xl"],ellipsis:true}];
+
+  const editRec=editId?recs.find(x=>x.id===editId):null;
+  const dw=Math.min(560,typeof innerWidth==="number"?innerWidth:560);
+  const rules=k=>[{required:true,whitespace:true,message:L(k)}];
+  const card={styles:{body:{padding:16}}};
+
+  return html`
+  <header class="band"><div class="in">
+    <div><h1>${L("سجل مخالفات بطاقات نول")}</h1><p class="sub">${longDate(td)} · ${L(stat[0])}${stat[1]}</p></div>
+    <span class="sp"></span>
+    <${Space} wrap size=${8}>
+      <${Segmented} value=${lang} onChange=${setLang} options=${[{label:"عربي",value:"ar"},{label:"English",value:"en"}]}/>
+      <${Button} ghost size="large" icon=${Ico("CopyOutlined")} onClick=${copyWa}>${L("نسخ نص واتساب")}<//>
+      <${Button} ghost size="large" icon=${Ico("FileExcelOutlined")} onClick=${exportX}>${L("تحميل Excel")}<//>
+      ${local?html`<${Button} ghost size="large" icon=${Ico("CloudDownloadOutlined")} onClick=${backup}>${L("نسخة احتياطية")}<//>
+        <${Button} ghost size="large" icon=${Ico("CloudUploadOutlined")} onClick=${()=>impRef.current&&impRef.current.click()}>${L("استيراد")}<//>
+        <input type="file" accept=".json,application/json" hidden ref=${impRef} onChange=${e=>{const f=e.target.files[0];e.target.value="";if(f)restore(f)}}/>`:null}
+      <${Button} size="large" className="new" icon=${Ico("PlusOutlined")} onClick=${()=>openForm(null)}>${L("مخالفة جديدة")}<//>
+    <//>
+  </div></header>
+  <main>
+    <${Row} gutter=${[12,12]}>${K.map(k=>{const on=k[0]&&st===k[0],red=k[0]==="held";
+      return html`<${Col} xs=${12} sm=${8} lg=${4} key=${k[1]}><${Card} ...${card} hoverable=${!!k[0]} className=${"kpi"+(on?" sel":"")} style=${red?{background:"#e6261f",borderColor:"#e6261f"}:null}
+        onClick=${()=>{if(k[0])setSt(st===k[0]?"":k[0])}}>
+        <${Statistic} title=${html`<span style=${red?{color:"#fff"}:null}>${L(k[1])}</span>`} value=${k[2]} valueStyle=${{fontWeight:800,fontSize:32,color:red?"#fff":KC[k[0]]}}/>
+        ${k[3]?html`<${Typography.Text} style=${{fontSize:12.5,color:red?"#fff":token.colorTextSecondary}}>${k[3]}<//>`:null}
+      <//><//>`})}<//>
+
+    <${Row} gutter=${[12,12]}>
+      <${Col} xs=${24} md=${8}><${Card} title=${L("المخالفات آخر ٦ شهور")} style=${{height:"100%"}}>
+        <div class="vbars">${ms.map((m,i)=>html`<div class="vb" key=${m.k}><b>${m.n}</b><i style=${{height:m.n/mx*100+"%",background:i===5?"#e6261f":token.colorFillSecondary}}></i><span style=${{color:token.colorTextSecondary}}>${lang==="en"?MEN[m.m]:MAR[m.m]}</span></div>`)}</div>
+      <//><//>
+      <${Col} xs=${24} md=${8}><${Card} title=${L("مدة حجز البطايق")} style=${{height:"100%"}}>
+        <${Typography.Paragraph} type="secondary" style=${{fontSize:13}}>${L("البطايق اللي ما انستلمت للحين، حسب عدد الأيام")}<//>
+        <${Flex} vertical gap=${8}>${BK.map((b,i)=>html`<div class="hb" key=${b[0]}><span><bdi dir="ltr">${b[0]}</bdi> ${L("يوم")}</span><span class="tr" style=${{background:token.colorFillSecondary}}><i style=${{width:cnt[i]/hm*100+"%",background:b[3]}}></i></span><b>${cnt[i]}</b></div>`)}<//>
+      <//><//>
+      <${Col} xs=${24} md=${8}><${Card} title=${L("الموظفين المكررين")} extra=${html`<${Typography.Text} type="secondary" style=${{fontSize:12.5}}>${L("أكثر من مخالفة وحدة")}<//>`} style=${{height:"100%"}}>
+        <${List} size="small" dataSource=${top} locale=${{emptyText:L("ما في موظف مكرر")}} renderItem=${x=>html`<${List.Item} extra=${html`<${Typography.Text} type="secondary" style=${{fontSize:12.5}}>${x.no}<//>`}>
+          <${Space}><${Tag} color="red" bordered=${false} style=${{fontWeight:800}}>${x.n}<//><span class="nm">${x.name}</span><//><//>`}/>
+      <//><//>
+    <//>
+
+    <${Card} ...${{styles:{body:{padding:0}}}}>
+      <${Flex} wrap gap=${8} align="center" style=${{padding:14,borderBottom:"1px solid "+token.colorBorderSecondary}}>
+        <${Input.Search} id="q" allowClear size="large" value=${q} onChange=${e=>setQ(e.target.value)} placeholder=${L("بحث بالاسم، الرقم الوظيفي، رقم البطاقة، الهوية أو المكان…")} style=${{flex:"1 1 260px"}}/>
+        <${Segmented} size="large" value=${st} onChange=${setSt} options=${[["","الكل"],["held","محجوزة"],["old","محجوزة +30 يوم"],["done","مستلمة"]].map(([v,l])=>({value:v,label:L(l)}))}/>
+        <${DatePicker.RangePicker} size="large" format="DD/MM/YYYY" placeholder=${[L("من"),L("إلى")]} allowEmpty=${[true,true]}
+          value=${range?[range[0]?dayjs(range[0]):null,range[1]?dayjs(range[1]):null]:null}
+          onChange=${v=>setRange(v&&(v[0]||v[1])?[v[0]?v[0].format("YYYY-MM-DD"):"",v[1]?v[1].format("YYYY-MM-DD"):""]:null)}/>
+        <${Select} size="large" value=${sort} onChange=${setSort} style=${{minWidth:170}} options=${[["new","الأحدث أولاً"],["old","الأقدم أولاً"],["loc","حسب مكان البطاقة"],["long","الأطول حجزاً"]].map(([v,l])=>({value:v,label:L(l)}))}/>
+      <//>
+      <div style=${{padding:"8px 14px",fontSize:13,color:token.colorTextSecondary}}>${list.length===recs.length?recs.length+" "+L("مخالفة"):list.length+" "+L("من أصل")+" "+recs.length+" "+L("مخالفة")}</div>
+      <${Table} id="tbl" rowKey="id" columns=${cols} dataSource=${list} loading=${!ready} size="middle" scroll=${{x:"max-content"}}
+        pagination=${{pageSize:25,hideOnSinglePage:true,showSizeChanger:false}}
+        locale=${{emptyText:recs.length?L("لا توجد نتائج مطابقة"):L("لا توجد مخالفات مسجلة بعد — اضغط «مخالفة جديدة»")}}
+        onRow=${r=>({onClick:()=>openForm(r.id),onKeyDown:e=>{if(e.key==="Enter")openForm(r.id)},tabIndex:0})}/>
+    <//>
+  </main>
+
+  <${Drawer} open=${open} onClose=${closeForm} width=${dw} forceRender placement=${lang==="en"?"right":"left"}
+    title=${editRec?L("تعديل: ")+(editRec.empName||""):L("إضافة مخالفة")}
+    footer=${html`<${Flex} gap=${8}><${Button} type="primary" size="large" block loading=${busy} onClick=${()=>form.submit()}>${editRec?L("حفظ التعديل"):L("إضافة للسجل")}<//><${Button} size="large" onClick=${closeForm}>${L("إلغاء")}<//><//>`}>
+    ${editRec?html`<${Alert} style=${{marginBottom:16}} type=${editRec.recvDate?"success":"error"} message=${html`<${StatusTag} r=${editRec}/>`}
+      action=${html`<${Space}>${editRec.recvDate?null:html`<${Button} icon=${Ico("CheckOutlined")} onClick=${markReceived}>${L("تم استلام البطاقة اليوم")}<//>`}
+        <${Popconfirm} title=${L("متأكد تحذف هذي المخالفة؟")} okText=${L("نعم، احذف")} cancelText=${L("لا")} okButtonProps=${{danger:true}} onConfirm=${()=>remove(editRec)}>
+          <${Button} danger icon=${Ico("DeleteOutlined")}>${L("حذف")}<//><//><//>`}/>`:null}
+    <${Form} form=${form} layout="vertical" onFinish=${onFinish} autoComplete="off" requiredMark=${false}
+      onFinishFailed=${({errorFields})=>{if(errorFields[0])form.scrollToField(errorFields[0].name)}}
+      onValuesChange=${ch=>{if(editId)return;
+        if("empNo" in ch){const r=recs.find(x=>x.empNo===String(ch.empNo).trim());if(r&&!form.getFieldValue("empName"))form.setFieldValue("empName",r.empName||"")}
+        if("empName" in ch){const v=String(ch.empName||"").trim().toLowerCase(),r=recs.find(x=>(x.empName||"").toLowerCase()===v);if(r&&!form.getFieldValue("empNo"))form.setFieldValue("empNo",r.empNo||"")}}}>
+      <${Card} size="small" title=${L("مدخل البيانات")} style=${{marginBottom:14,background:token.colorWarningBg,borderColor:token.colorWarningBorder}}>
+        <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="rName" label=${L("اسم المسؤول")} rules=${rules("اكتب اسم المسؤول")}><${Input} id="rName"/><//><//>
+          <${Col} span=${12}><${Form.Item} name="rId" label=${L("الرقم الوظيفي")} rules=${rules("اكتب الرقم الوظيفي")}><${Input} id="rId" dir="ltr" inputMode="numeric"/><//><//><//>
+      <//>
+      <${Card} size="small" title=${L("مكان البطاقة في الفايل")} style=${{marginBottom:14}}>
+        <${Form.Item} name="loc" extra=${L("يتعبى تلقائياً بالرقم التالي، وتقدر تغيّره (مثلاً B1 لفايل جديد).")} style=${{marginBottom:0}}
+          normalize=${v=>String(v||"").toUpperCase()}
+          rules=${[{validator:(_,v)=>{const l=normLoc(v);if(!l)return Promise.reject(L("اكتب مكان البطاقة في الفايل"));const d=recs.find(x=>normLoc(x.loc)===l&&x.id!==editId);
+            return d?Promise.reject(L("المكان ")+l+L(" مستخدم لبطاقة ")+(d.empName||"")):Promise.resolve()}}]}>
+          <${Input} id="loc" dir="ltr" placeholder="A1" size="large"/><//>
+      <//>
+      <${Card} size="small" title=${L("الموظف")} style=${{marginBottom:14}}>
+        <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="empNo" label=${L("رقم الموظف")}>
+            <${AutoComplete} id="empNo" placeholder=${L("يكمّل الاسم تلقائياً")} style=${{direction:"ltr"}} filterOption=${(i,o)=>String(o.value).includes(i)}
+              options=${Object.entries(emps).map(([n,m])=>({value:n,label:html`<span class="ltr">${n} — ${m}</span>`}))}
+              onSelect=${v=>{if(!editId&&emps[v])form.setFieldValue("empName",emps[v])}}/><//><//>
+          <${Col} span=${12}><${Form.Item} name="empName" label=${L("اسم الموظف")} rules=${rules("اكتب اسم الموظف")}>
+            <${AutoComplete} id="empName" style=${{direction:"ltr"}} filterOption=${(i,o)=>String(o.value).toLowerCase().includes(i.toLowerCase())}
+              options=${[...new Set(Object.values(emps).filter(Boolean))].map(m=>({value:m}))}/><//><//><//>
+      <//>
+      <${Card} size="small" title=${L("بيانات بطاقة نول")} style=${{marginBottom:14}}>
+        <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="nolNo" label=${L("رقم بطاقة نول")} rules=${rules("اكتب رقم بطاقة نول")}><${Input} id="nolNo" dir="ltr" inputMode="numeric"/><//><//>
+          <${Col} span=${12}><${Form.Item} name="nolType" label=${L("نوع البطاقة")}><${Select} id="nolType" allowClear options=${["Silver","Gold","Blue (Personal)","Red (Ticket)","Other"].map(v=>({value:v}))}/><//><//><//>
+        <${Form.Item} name="owner" label=${L("صاحب البطاقة")}><${Input} id="owner" dir="ltr"/><//>
+        <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="idType" label=${L("نوع الوثيقة")}><${Select} id="idType" options=${["Emirates ID","Passport"].map(v=>({value:v}))}/><//><//>
+          <${Col} span=${12}><${Form.Item} name="idNo" label=${L("رقم هوية / جواز صاحب البطاقة")}><${Input} id="idNo" dir="ltr"/><//><//><//>
+        <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="cardUser" label=${L("مستخدم البطاقة")} style=${{marginBottom:0}}><${Input} id="cardUser" dir="ltr"/><//><//>
+          <${Col} span=${12}><${Form.Item} name="userIdNo" label=${L("رقم هوية المستخدم")} style=${{marginBottom:0}}><${Input} id="userIdNo" dir="ltr"/><//><//><//>
+      <//>
+      <${Card} size="small" title=${L("التواريخ")} style=${{marginBottom:14}}>
+        <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="violDate" label=${L("تاريخ المخالفة")} rules=${[{required:true,message:L("اختر تاريخ المخالفة")}]}><${DatePicker} id="violDate" format="DD/MM/YYYY" style=${{width:"100%"}}/><//><//>
+          <${Col} span=${12}><${Form.Item} name="recvDate" label=${L("تاريخ استلام البطاقة")} dependencies=${["violDate"]}
+            rules=${[({getFieldValue})=>({validator:(_,v)=>{const a=getFieldValue("violDate");return v&&a&&v.isBefore(a,"day")?Promise.reject(L("تاريخ الاستلام قبل تاريخ المخالفة!")):Promise.resolve()}})]}>
+            <${DatePicker} id="recvDate" format="DD/MM/YYYY" style=${{width:"100%"}}/><//><//><//>
+        <${Typography.Text} type="secondary" style=${{fontSize:12.5}}>${L("اترك تاريخ الاستلام فاضي إذا البطاقة ما انستلمت بعد.")}<//>
+      <//>
+      <${Card} size="small" title=${L("أوراق المخالفة")} style=${{marginBottom:14}}>
+        <${Upload} listType="picture-card" multiple accept="image/*,application/pdf" fileList=${files} disabled=${!hasAssets}
+          beforeUpload=${f=>{if(!/^image\/|^application\/pdf$/.test(f.type)){message.error(L("الملف لازم يكون صورة أو PDF"));return Upload.LIST_IGNORE}return false}}
+          onChange=${({fileList})=>setFiles(fileList)} showUploadList=${{showRemoveIcon:hasAssets,showPreviewIcon:false}}
+          isImageUrl=${f=>f.doc?/^image/.test(f.doc.type||""):/^image\//.test(f.type||"")}>
+          ${hasAssets?html`<div>${Ico("PaperClipOutlined")}<div style=${{marginTop:6,fontSize:12.5}}>${L("إضافة صورة أو PDF")}</div></div>`:null}
+        <//>
+        <${Typography.Text} type="secondary" style=${{fontSize:12.5}}>${hasAssets?L("تقدر تصوّر الورقة بالجوال مباشرة أو تختار صورة/PDF. تنحفظ مع المخالفة لما تضغط إضافة."):L("رفع الأوراق متاح لصاحب السجل فقط.")}<//>
+      <//>
+      <${Form.Item} name="notes" label=${L("ملاحظات")}><${Input.TextArea} id="notes" dir="ltr" autoSize=${{minRows:1,maxRows:4}}/><//>
+    <//>
+  <//>
+
+  <${Modal} open=${!!cp} title=${L("انسخ النص من المربع")} onCancel=${()=>setCp(null)} footer=${html`<${Button} onClick=${()=>setCp(null)}>${L("إغلاق")}<//>`}>
+    <${Input.TextArea} value=${cp||""} readOnly autoSize=${{minRows:8,maxRows:16}} style=${{direction:"ltr"}} onFocus=${e=>e.target.select()}/>
+  <//>`}
+
+function Root({init}){
+  let saved="ar";try{saved=localStorage.getItem("nol_lang")==="en"?"en":"ar"}catch(e){}
+  const[lang,setLangS]=useState(init.lang||saved);cur=lang;const dark=useDark();const snapRef=useRef(null);
+  const setLang=l=>{setLangS(l);try{localStorage.setItem("nol_lang",l)}catch(e){}};
+  useEffect(()=>{const r=document.documentElement;r.lang=lang;r.dir=lang==="en"?"ltr":"rtl";document.title=L("سجل مخالفات بطاقات نول")},[lang]);
+  useEffect(()=>{window.claude?.hot?.snapshot?.(()=>snapRef.current?snapRef.current():{})},[]);
+  return html`<${ConfigProvider} direction=${lang==="en"?"ltr":"rtl"} locale=${LOCALES[lang]}
+    theme=${{algorithm:dark?theme.darkAlgorithm:theme.defaultAlgorithm,token:{colorPrimary:"#c8102e",colorLink:"#0a5cff",fontFamily:FONT,borderRadius:10,fontSize:15,controlHeight:40}}}>
+    <${App}><${Main} lang=${lang} setLang=${setLang} init=${init} snapRef=${snapRef}/><//><//>`}
+
+const start=d=>ReactDOM.createRoot(document.getElementById("root")).render(html`<${Root} init=${d||{}}/>`);
+const hot=window.claude?.hot;hot?.ready?hot.ready(start):start(hot?.data??{});
+}});
+</script>
+</body></html>
