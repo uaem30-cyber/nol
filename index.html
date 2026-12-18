@@ -4,42 +4,46 @@
 <meta name="claude:search" content="A dashboard for Nol card violations built with Ant Design: a blue header band with white buttons, statistic cards for held and received cards, a monthly bar chart, an ageing chart for held cards and a list of repeat employees, above a searchable, paginated table. Each case holds a file location code such as A1, employee, card number and type, owner and user with their IDs, violation and received dates, remarks and attached violation papers; a drawer form adds and edits cases. It switches between Arabic and English, copies WhatsApp text and downloads Excel. Also called a Nol card log or fare card confiscation tracker.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0e1116);--ink:light-dark(#14171c,#e9ecf1)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f6fb,#0e1116);--ink:light-dark(#14171c,#e9ecf1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Figtree","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 .boot{max-width:1320px;margin:0 auto;padding:40px 20px;font-size:18px}
-.band{background:light-dark(#0a5cff,#0b3d9e);color:#fff}
+.band{background:light-dark(#3b82f6,#1e4fb8);color:#fff;box-shadow:0 6px 24px -12px rgba(37,99,235,.55)}
 .band .in{max-width:1320px;margin:0 auto;padding:22px 20px 26px;display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-end}
 .band h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.05;font-weight:800;color:#fff}
 .band .sub{margin:6px 0 0;opacity:.88;font-size:15px}
 .band .sp{flex:1}
 .band .ant-btn{color:#fff!important;border-color:rgba(255,255,255,.55)!important;background:rgba(255,255,255,.12)!important;font-weight:600}
 .band .ant-btn:hover{background:rgba(255,255,255,.24)!important;border-color:#fff!important}
-.band .ant-btn.new{background:#fff!important;color:#0a5cff!important;border-color:#fff!important;font-weight:800}
-.band .ant-btn.new:hover{background:#e8efff!important}
+.band .ant-btn.new{background:#fff!important;color:#2563eb!important;border-color:#fff!important;font-weight:800}
+.band .ant-btn.new:hover{background:#eaf1ff!important}
 .band .ant-segmented{background:rgba(255,255,255,.15)!important;padding:3px}
 .band .ant-segmented-item{color:#fff!important}
 .band .ant-segmented-item-selected,.band .ant-segmented-thumb{background:#fff!important}
-.band .ant-segmented-item-selected{color:#0a5cff!important;font-weight:700}
+.band .ant-segmented-item-selected{color:#2563eb!important;font-weight:700}
 main{max-width:1320px;margin:0 auto;padding:20px;display:grid;gap:18px}
 .kpi{cursor:pointer;height:100%}
-.kpi.sel{outline:3px solid #0a5cff;outline-offset:-1px}
+.kpi.sel{outline:3px solid #f5a524;outline-offset:-1px}
 .vbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:160px}
 .vb{display:grid;grid-template-rows:auto 1fr auto;height:100%;text-align:center;gap:4px;font-size:12.5px}
+.vb>span{font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vb b{font-size:14px}.vb i{display:block;align-self:end;border-radius:6px 6px 0 0;min-height:3px}
 .hb{display:grid;grid-template-columns:7em 1fr 2em;gap:8px;align-items:center;font-size:13.5px}
 .hb .tr{height:12px;border-radius:6px;overflow:hidden}.hb .tr i{display:block;height:100%;border-radius:6px}
 .hb b{text-align:end;font-variant-numeric:tabular-nums}
 .ltr{direction:ltr;unicode-bidi:isolate}
-.loc{font-weight:800;font-size:17px;color:#0a5cff;direction:ltr;unicode-bidi:isolate}
+.loc{font-weight:800;font-size:17px;color:#2563eb;direction:ltr;unicode-bidi:isolate}
 .nm{font-weight:600;display:block;direction:ltr;text-align:start}
 .s{display:block;opacity:.65;font-size:12.5px;direction:ltr;text-align:start}
 .ant-table-tbody tr{cursor:pointer}
-#loc{font-weight:800;font-size:20px;color:#0a5cff;text-transform:uppercase}
+#loc{font-weight:800;font-size:20px;color:#2563eb;text-transform:uppercase}
+.ant-card{box-shadow:0 1px 2px rgba(16,24,40,.05),0 4px 14px -6px rgba(30,64,175,.12)}
+.kpi{transition:transform .15s,box-shadow .15s}.kpi:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.kpi{transition:none}.kpi:hover{transform:none}}
 @media(max-width:600px){main{padding:12px}}
 </style></head><body>
-<div id="root"><p class="boot">جاري تحميل السجل…</p></div>
+<div id="root"><p class="boot">جارٍ تحميل السجل…</p></div>
 
 <script>
 window.__libs=(async()=>{
@@ -63,7 +67,7 @@ window.__libs=(async()=>{
 <script>
 window.__libs.then(failed=>{
 const fatal=failed.filter(g=>g!=="XLSX");
-if(fatal.length){document.getElementById("root").innerHTML='<p class="boot">تعذّر تحميل المكتبات: '+fatal.join(", ")+' — حدّث الصفحة.<br>Couldn\'t load: '+fatal.join(", ")+' — please reload.</p>'}else{
+if(fatal.length){document.getElementById("root").innerHTML='<p class="boot">تعذّر تحميل المكتبات: '+fatal.join(", ")+' — يرجى تحديث الصفحة.<br>Couldn\'t load: '+fatal.join(", ")+' — please reload.</p>'}else{
 const {createElement,useState,useEffect,useMemo,useRef}=React;
 const html=htm.bind(createElement);
 const {ConfigProvider,theme,App,Button,Card,Statistic,Row,Col,Table,Tag,Input,Segmented,DatePicker,Select,Drawer,Form,Space,Popconfirm,Upload,Modal,List,AutoComplete,Flex,Typography,Alert,Progress}=antd;
@@ -71,26 +75,26 @@ const IC=window.icons||{};const Ico=n=>IC[n]?html`<${IC[n]}/>`:null;
 const LOCALES={ar:antd.locales&&antd.locales.ar_EG,en:antd.locales&&antd.locales.en_US};
 const FONT='"Figtree","IBM Plex Sans Arabic",system-ui,sans-serif';
 
-const EN={"سجل مخالفات بطاقات نول":"Nol Card Violations Register","جاري التحميل…":"Loading…","نسخ نص واتساب":"Copy WhatsApp text","تحميل Excel":"Download Excel","مخالفة جديدة":"New violation",
-"المخالفات آخر ٦ شهور":"Violations, last 6 months","مدة حجز البطايق":"How long cards are held","البطايق اللي ما انستلمت للحين، حسب عدد الأيام":"Cards not yet received, by days held","الموظفين المكررين":"Repeat employees","أكثر من مخالفة وحدة":"More than one violation","ما في موظف مكرر":"No repeat employees",
-"بحث بالاسم، الرقم الوظيفي، رقم البطاقة، الهوية أو المكان…":"Search by name, employee no., card no., ID or location…","الكل":"All","محجوزة":"Held","محجوزة +30 يوم":"Held 30+ days","مستلمة":"Received",
-"الأحدث أولاً":"Newest first","الأقدم أولاً":"Oldest first","حسب مكان البطاقة":"By card location","الأطول حجزاً":"Longest held",
-"المكان":"Location","الموظف":"Employee","بطاقة نول":"Nol card","صاحب البطاقة":"Card owner","مستخدم البطاقة":"Card user","تاريخ المخالفة":"Violation date","الحالة":"Status","الأوراق":"Papers","ملاحظات":"Remarks",
-"إجمالي المخالفات":"Total violations","محجوزة الحين":"Held now","هالشهر":"This month","متوسط أيام الحجز":"Avg. days held","محجوزة أكثر من 30 يوم":"Held over 30 days","يوم":"days","من اليوم":"since today","يوم واحد":"1 day","للبطايق المستلمة":"for received cards","تحتاج متابعة":"need follow-up",
-"مخالفة":"violation(s)","من أصل":"of","إضافة مخالفة":"Add violation","مدخل البيانات":"Data entered by","اسم المسؤول":"Supervisor name","الرقم الوظيفي":"Employee no.","مكان البطاقة في الفايل":"Card location in file",
-"يتعبى تلقائياً بالرقم التالي، وتقدر تغيّره (مثلاً B1 لفايل جديد).":"Filled automatically with the next number; you can change it (e.g. B1 for a new file).","رقم الموظف":"Employee no.","يكمّل الاسم تلقائياً":"Fills the name automatically","اسم الموظف":"Employee name",
+const EN={"سجل مخالفات بطاقات نول":"Nol Card Violations Register","جارٍ التحميل…":"Loading…","نسخ نص واتساب":"Copy WhatsApp text","تحميل Excel":"Download Excel","مخالفة جديدة":"New violation",
+"المخالفات خلال آخر ٦ أشهر":"Violations, last 6 months","مدة حجز البطاقات":"How long cards are held","البطاقات التي لم تُستلم بعد، حسب عدد الأيام":"Cards not yet received, by days held","الموظفون المتكررون":"Repeat employees","أكثر من مخالفة واحدة":"More than one violation","لا يوجد موظفون متكررون":"No repeat employees",
+"بحث بالاسم أو الرقم الوظيفي أو رقم البطاقة أو الهوية أو الموقع…":"Search by name, employee no., card no., ID or location…","الكل":"All","محجوزة":"Held","محجوزة +30 يوم":"Held 30+ days","مستلمة":"Received",
+"الأحدث أولاً":"Newest first","الأقدم أولاً":"Oldest first","حسب موقع البطاقة":"By card location","الأطول حجزاً":"Longest held",
+"الموقع":"Location","الموظف":"Employee","بطاقة نول":"Nol card","صاحب البطاقة":"Card owner","مستخدم البطاقة":"Card user","تاريخ المخالفة":"Violation date","الحالة":"Status","الأوراق":"Papers","ملاحظات":"Remarks",
+"إجمالي المخالفات":"Total violations","محجوزة حالياً":"Held now","هذا الشهر":"This month","متوسط أيام الحجز":"Avg. days held","محجوزة أكثر من 30 يوم":"Held over 30 days","يوم":"days","منذ اليوم":"since today","يوم واحد":"1 day","للبطاقات المستلمة":"for received cards","تحتاج متابعة":"need follow-up",
+"مخالفة":"violation(s)","من أصل":"of","إضافة مخالفة":"Add violation","مدخل البيانات":"Data entered by","اسم المسؤول":"Supervisor name","الرقم الوظيفي":"Employee no.","موقع البطاقة في الملف":"Card location in file",
+"يُعبّأ تلقائياً بالرقم التالي، ويمكن تعديله (مثلاً B1 لملف جديد).":"Filled automatically with the next number; you can change it (e.g. B1 for a new file).","رقم الموظف":"Employee no.","يُكمل الاسم تلقائياً":"Fills the name automatically","اسم الموظف":"Employee name",
 "بيانات بطاقة نول":"Nol card details","رقم بطاقة نول":"Nol card no.","نوع البطاقة":"Card type","نوع الوثيقة":"Document type","رقم هوية / جواز صاحب البطاقة":"Owner ID / Passport no.","رقم هوية المستخدم":"User ID no.",
-"التواريخ":"Dates","تاريخ استلام البطاقة":"Card received date","اترك تاريخ الاستلام فاضي إذا البطاقة ما انستلمت بعد.":"Leave the received date empty if the card hasn't been received yet.",
-"أوراق المخالفة":"Violation papers","إضافة صورة أو PDF":"Add photo or PDF","تقدر تصوّر الورقة بالجوال مباشرة أو تختار صورة/PDF. تنحفظ مع المخالفة لما تضغط إضافة.":"Take a photo of the paper with your phone or choose an image/PDF. It's saved with the violation when you press Add.",
-"إضافة للسجل":"Add to register","إلغاء":"Cancel","انسخ النص من المربع":"Copy the text from the box","إغلاق":"Close",
-" مستخدم لبطاقة ":" is already used for the card of ","المكان ":"Location ","متأكد تحذف هذي المخالفة؟":"Delete this violation?","نعم، احذف":"Yes, delete","لا":"No","حذف":"Delete","تم استلام البطاقة اليوم":"Card received today",
+"التواريخ":"Dates","تاريخ استلام البطاقة":"Card received date","اترك تاريخ الاستلام فارغاً إذا لم تُستلم البطاقة بعد.":"Leave the received date empty if the card hasn't been received yet.",
+"أوراق المخالفة":"Violation papers","إضافة صورة أو PDF":"Add photo or PDF","يمكنك تصوير الورقة بالهاتف مباشرة أو اختيار صورة أو ملف PDF، وتُحفظ مع المخالفة عند الضغط على إضافة.":"Take a photo of the paper with your phone or choose an image/PDF. It's saved with the violation when you press Add.",
+"إضافة إلى السجل":"Add to register","إلغاء":"Cancel","انسخ النص من المربع":"Copy the text from the box","إغلاق":"Close",
+" مستخدم مسبقاً لبطاقة ":" is already used for the card of ","الموقع ":"Location ","هل أنت متأكد من حذف هذه المخالفة؟":"Delete this violation?","نعم، احذف":"Yes, delete","لا":"No","حذف":"Delete","تسجيل استلام البطاقة اليوم":"Card received today",
 "تعديل: ":"Edit: ","حفظ التعديل":"Save changes","من":"From","إلى":"To",
-"اختر تاريخ المخالفة":"Choose the violation date","اكتب اسم المسؤول":"Enter the supervisor name","اكتب الرقم الوظيفي":"Enter the employee no.","اكتب اسم المسؤول والرقم الوظيفي أول":"Enter the supervisor name and employee no. first","اكتب اسم الموظف":"Enter the employee name","اكتب رقم بطاقة نول":"Enter the Nol card no.","اكتب مكان البطاقة في الفايل":"Enter the card location in the file",
-"التحميل بطيء…":"Loading slowly…","التنزيل غير متاح هنا":"Download isn't available here","الملف كبير جداً":"The file is too large","الملف لازم يكون صورة أو PDF":"The file must be an image or PDF","انتظر شوي، جاري تحميل السجل":"Please wait, loading the register",
-"تاريخ الاستلام قبل تاريخ المخالفة!":"The received date is before the violation date!","تعذّر التحميل":"Couldn't load","تعذّر تحميل مكتبة Excel":"Couldn't load the Excel library","تعذّر حفظ الملف":"Couldn't save the file","تعذّر رفع الأوراق، حاول مرة ثانية":"Couldn't upload the papers, please try again",
-"تم الحذف":"Deleted","تم النسخ — الصقه في واتساب":"Copied — paste it in WhatsApp","تم تسجيل الاستلام":"Marked as received","تم حفظ التعديل":"Changes saved","تم حفظ الملف":"File saved","تمت إضافة ":"Added ","جاري الحفظ…":"Saving…","جاري رفع الأوراق…":"Uploading papers…",
-"رفع الأوراق متاح لصاحب السجل فقط.":"Only the register owner can upload papers.",
-"لا توجد مخالفات مسجلة بعد — اضغط «مخالفة جديدة»":"No violations yet — press “New violation”","لا توجد نتائج مطابقة":"No matching results","لم يُحذف — ":"Not deleted — ","لم يُحفظ — ":"Not saved — ","ما في بيانات":"No data","محفوظ على هذا الجهاز":"Saved on this device","محفوظ ✓":"Saved ✓","نوع الملف غير مدعوم":"File type not supported","نسخة احتياطية":"Backup","استيراد":"Import","تم استيراد ":"Imported ","الملف مو نسخة احتياطية صحيحة":"This file isn't a valid backup"};
+"يرجى اختيار تاريخ المخالفة":"Choose the violation date","يرجى إدخال اسم المسؤول":"Enter the supervisor name","يرجى إدخال الرقم الوظيفي":"Enter the employee no.","يرجى إدخال اسم المسؤول والرقم الوظيفي أولاً":"Enter the supervisor name and employee no. first","يرجى إدخال اسم الموظف":"Enter the employee name","يرجى إدخال رقم بطاقة نول":"Enter the Nol card no.","يرجى إدخال موقع البطاقة في الملف":"Enter the card location in the file",
+"التحميل بطيء…":"Loading slowly…","التنزيل غير متاح هنا":"Download isn't available here","الملف كبير جداً":"The file is too large","يجب أن يكون الملف صورة أو PDF":"The file must be an image or PDF","يرجى الانتظار، جارٍ تحميل السجل":"Please wait, loading the register",
+"تاريخ الاستلام قبل تاريخ المخالفة!":"The received date is before the violation date!","تعذّر التحميل":"Couldn't load","تعذّر تحميل مكتبة Excel":"Couldn't load the Excel library","تعذّر حفظ الملف":"Couldn't save the file","تعذّر رفع الأوراق، يرجى المحاولة مرة أخرى":"Couldn't upload the papers, please try again",
+"تم الحذف":"Deleted","تم النسخ — يمكنك لصقه في واتساب":"Copied — paste it in WhatsApp","تم تسجيل الاستلام":"Marked as received","تم حفظ التعديل":"Changes saved","تم حفظ الملف":"File saved","تمت إضافة ":"Added ","جارٍ الحفظ…":"Saving…","جارٍ رفع الأوراق…":"Uploading papers…",
+"رفع الأوراق متاح لمالك السجل فقط.":"Only the register owner can upload papers.",
+"لا توجد مخالفات مسجلة بعد — اضغط «مخالفة جديدة»":"No violations yet — press “New violation”","لا توجد نتائج مطابقة":"No matching results","لم يُحذف — ":"Not deleted — ","لم يُحفظ — ":"Not saved — ","لا توجد بيانات":"No data","محفوظ على هذا الجهاز":"Saved on this device","محفوظ ✓":"Saved ✓","نوع الملف غير مدعوم":"File type not supported","نسخة احتياطية":"Backup","استيراد":"Import","تم استيراد ":"Imported ","الملف ليس نسخة احتياطية صالحة":"This file isn't a valid backup"};
 let cur="ar";const L=s=>cur==="en"&&EN[s]!=null?EN[s]:s;
 const MAR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],MEN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -153,7 +157,7 @@ function excelData(list){const N=HEAD.length,thin={style:"thin",color:{rgb:"0000
 
 function StatusTag({r}){const hd=heldDays(r);
   if(r.recvDate)return html`<${Tag} color="success" bordered=${false}>${L("مستلمة")} · <span class="ltr">${fmt(r.recvDate)}</span><//>`;
-  return html`<${Tag} color=${hd>30?"#e6261f":"error"} bordered=${false}>${L("محجوزة")}${hd==null?"":hd<=0?" · "+L("من اليوم"):hd===1?" · "+L("يوم واحد"):" · "+hd+" "+L("يوم")}<//>`}
+  return html`<${Tag} color=${hd>30?"#e6261f":"error"} bordered=${false}>${L("محجوزة")}${hd==null?"":hd<=0?" · "+L("منذ اليوم"):hd===1?" · "+L("يوم واحد"):" · "+hd+" "+L("يوم")}<//>`}
 
 function useDark(){const get=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};
   const[d,setD]=useState(get);useEffect(()=>{const mq=matchMedia("(prefers-color-scheme: dark)"),f=()=>setD(get());mq.addEventListener("change",f);
@@ -161,7 +165,7 @@ function useDark(){const get=()=>{const t=document.documentElement.dataset.theme
 
 function Main({lang,setLang,init,snapRef}){
   const {message}=App.useApp();const {token}=theme.useToken();
-  const[recs,setRecs]=useState([]);const[ready,setReady]=useState(false);const[stat,setStat]=useState(["جاري التحميل…",""]);
+  const[recs,setRecs]=useState([]);const[ready,setReady]=useState(false);const[stat,setStat]=useState(["جارٍ التحميل…",""]);
   const[q,setQ]=useState(init.q||"");const[st,setSt]=useState(init.st||"");const[range,setRange]=useState(init.range||null);const[sort,setSort]=useState(init.sort||"new");
   const[open,setOpen]=useState(false);const[editId,setEditId]=useState(null);const[files,setFiles]=useState([]);const[busy,setBusy]=useState(false);const[cp,setCp]=useState(null);
   const[hasAssets,setHasAssets]=useState(true);const[local,setLocal]=useState(false);const[form]=Form.useForm();const store=useRef({db:null,assets:null}).current;const restored=useRef(false);const impRef=useRef(null);
@@ -179,7 +183,7 @@ function Main({lang,setLang,init,snapRef}){
 
   const list=useMemo(()=>filterList(recs,q,st,range,sort),[recs,q,st,range,sort]);
   const listRef=useRef(list);listRef.current=list;
-  useEffect(()=>{const f=e=>e.detail.setRows("#tbl",listRef.current.map(r=>({[L("المكان")]:r.loc,[L("الموظف")]:r.empName+" "+(r.empNo||""),[L("بطاقة نول")]:r.nolNo+" "+(r.nolType||""),[L("صاحب البطاقة")]:(r.owner||"")+" "+(r.idNo||""),[L("مستخدم البطاقة")]:(r.cardUser||"")+" "+(r.userIdNo||""),[L("تاريخ المخالفة")]:fmt(r.violDate),[L("الحالة")]:r.recvDate?"Received "+fmt(r.recvDate):"Held",[L("ملاحظات")]:r.notes||""})));
+  useEffect(()=>{const f=e=>e.detail.setRows("#tbl",listRef.current.map(r=>({[L("الموقع")]:r.loc,[L("الموظف")]:r.empName+" "+(r.empNo||""),[L("بطاقة نول")]:r.nolNo+" "+(r.nolType||""),[L("صاحب البطاقة")]:(r.owner||"")+" "+(r.idNo||""),[L("مستخدم البطاقة")]:(r.cardUser||"")+" "+(r.userIdNo||""),[L("تاريخ المخالفة")]:fmt(r.violDate),[L("الحالة")]:r.recvDate?"Received "+fmt(r.recvDate):"Held",[L("ملاحظات")]:r.notes||""})));
     addEventListener("claude:export",f);return()=>removeEventListener("claude:export",f)},[]);
 
   snapRef.current=()=>({lang,q,st,range,sort,open,editId,values:open?fromForm(form.getFieldsValue(true)):null});
@@ -192,38 +196,38 @@ function Main({lang,setLang,init,snapRef}){
   function closeForm(){setOpen(false);setEditId(null)}
   useEffect(()=>{if(ready&&!restored.current){restored.current=true;if(init.open)openForm(init.editId,init.values)}},[ready]);
 
-  async function save(r){const i=recs.findIndex(x=>x.id===r.id),next=recs.slice();if(i>=0)next[i]=r;else next.push(r);setRecs(next);status("جاري الحفظ…");
+  async function save(r){const i=recs.findIndex(x=>x.id===r.id),next=recs.slice();if(i>=0)next[i]=r;else next.push(r);setRecs(next);status("جارٍ الحفظ…");
     if(store.db){try{await store.db.doc("nol/"+r.id).set(r);status("محفوظ ✓")}catch(e){status("لم يُحفظ — ",e.message||e.code)}}else{ls.set("nol_recs",next);status("محفوظ على هذا الجهاز")}}
   async function remove(r){const next=recs.filter(x=>x.id!==r.id);setRecs(next);closeForm();message.success(L("تم الحذف"));if(store.assets)(r.docs||[]).forEach(d=>store.assets.delete(d.id).catch(()=>{}));
     if(store.db){try{await store.db.doc("nol/"+r.id).delete();status("محفوظ ✓")}catch(e){status("لم يُحذف — ",e.message||e.code)}}else ls.set("nol_recs",next)}
 
-  async function onFinish(v){if(!ready){message.warning(L("انتظر شوي، جاري تحميل السجل"));return}
+  async function onFinish(v){if(!ready){message.warning(L("يرجى الانتظار، جارٍ تحميل السجل"));return}
     const resp={name:String(v.rName||"").trim(),id:String(v.rId||"").trim()};ls.set("nol_resp",resp);
     const old=editId?recs.find(x=>x.id===editId):null,fv=fromForm(v);
     const r={id:old?old.id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:old?.at||new Date().toISOString(),by:resp};
     F.forEach(f=>r[f]=String(fv[f]??"").trim());r.loc=normLoc(r.loc);
     const kept=files.filter(f=>f.doc).map(f=>f.doc),fresh=files.filter(f=>!f.doc&&f.originFileObj),gone=(old?.docs||[]).filter(d=>!kept.some(k=>k.id===d.id));
-    let up=[];if(fresh.length){if(!store.assets){message.error(L("رفع الأوراق متاح لصاحب السجل فقط."));return}
-      setBusy(true);status("جاري رفع الأوراق…");
+    let up=[];if(fresh.length){if(!store.assets){message.error(L("رفع الأوراق متاح لمالك السجل فقط."));return}
+      setBusy(true);status("جارٍ رفع الأوراق…");
       try{for(const f of fresh){const b=await shrink(f.originFileObj),t=b.type||f.type;const res=await store.assets.upload(b,t?{type:t}:undefined);up.push({id:res.id,name:f.name,type:res.contentType})}}
-      catch(err){setBusy(false);status("");message.error(err&&err.code==="too_large"?L("الملف كبير جداً"):err&&err.code==="unsupported_type"?(err.message||L("نوع الملف غير مدعوم")):L("تعذّر رفع الأوراق، حاول مرة ثانية"));return}}
+      catch(err){setBusy(false);status("");message.error(err&&err.code==="too_large"?L("الملف كبير جداً"):err&&err.code==="unsupported_type"?(err.message||L("نوع الملف غير مدعوم")):L("تعذّر رفع الأوراق، يرجى المحاولة مرة أخرى"));return}}
     setBusy(false);r.docs=[...kept,...up];await save(r);if(store.assets)gone.forEach(d=>store.assets.delete(d.id).catch(()=>{}));
     message.success(old?L("تم حفظ التعديل"):L("تمت إضافة ")+r.empName);closeForm()}
 
   async function markReceived(){const r=recs.find(x=>x.id===editId);if(!r)return;
-    try{await form.validateFields(["rName","rId"])}catch(e){message.warning(L("اكتب اسم المسؤول والرقم الوظيفي أول"));return}
+    try{await form.validateFields(["rName","rId"])}catch(e){message.warning(L("يرجى إدخال اسم المسؤول والرقم الوظيفي أولاً"));return}
     const by={name:form.getFieldValue("rName").trim(),id:form.getFieldValue("rId").trim()};ls.set("nol_resp",by);
     await save({...r,recvDate:today(),by});form.setFieldValue("recvDate",dayjs());message.success(L("تم تسجيل الاستلام"))}
 
-  async function copyWa(){if(!list.length){message.info(L("ما في بيانات"));return}const t=waText(list,ls.get("nol_resp"));
-    try{await navigator.clipboard.writeText(t);message.success(L("تم النسخ — الصقه في واتساب"))}catch(e){setCp(t)}}
-  async function backup(){if(!recs.length){message.info(L("ما في بيانات"));return}const docs={};
+  async function copyWa(){if(!list.length){message.info(L("لا توجد بيانات"));return}const t=waText(list,ls.get("nol_resp"));
+    try{await navigator.clipboard.writeText(t);message.success(L("تم النسخ — يمكنك لصقه في واتساب"))}catch(e){setCp(t)}}
+  async function backup(){if(!recs.length){message.info(L("لا توجد بيانات"));return}const docs={};
     for(const r of recs)for(const d of r.docs||[]){if(docs[d.id])continue;try{const b=await localAssets.get(d.id);if(b)docs[d.id]=await toDataUrl(b)}catch(e){}}
     saveBlob("Nol_Backup_"+today()+".json",new Blob([JSON.stringify({app:"nol",v:1,at:new Date().toISOString(),recs,docs})],{type:"application/json"}));message.success(L("تم حفظ الملف"))}
   async function restore(file){try{const j=JSON.parse(await file.text());if(!j||!Array.isArray(j.recs))throw 0;
       for(const[id,u]of Object.entries(j.docs||{})){try{await localAssets.put(id,await (await fetch(u)).blob())}catch(e){}}
       const m=new Map(recs.map(r=>[r.id,r]));j.recs.forEach(r=>{if(r&&r.id)m.set(r.id,r)});const next=[...m.values()];setRecs(next);ls.set("nol_recs",next);
-      message.success(L("تم استيراد ")+j.recs.length+" "+L("مخالفة"))}catch(e){message.error(L("الملف مو نسخة احتياطية صحيحة"))}}
+      message.success(L("تم استيراد ")+j.recs.length+" "+L("مخالفة"))}catch(e){message.error(L("الملف ليس نسخة احتياطية صالحة"))}}
   async function exportX(){if(typeof XLSX==="undefined"){message.error(L("تعذّر تحميل مكتبة Excel"));return}const data=excelData(list);
     let dl=null;try{dl=window.claude?await window.claude.use("downloads"):null}catch(e){}
     if(!dl){if(window.claude){message.warning(L("التنزيل غير متاح هنا"));return}
@@ -233,8 +237,8 @@ function Main({lang,setLang,init,snapRef}){
   // ---- stats
   const td=today(),ym=td.slice(0,7),held=recs.filter(r=>!r.recvDate),old=held.filter(r=>heldDays(r)>30);
   const rec=recs.filter(r=>r.recvDate&&r.violDate),avg=rec.length?Math.round(rec.reduce((s,r)=>s+days(r.violDate,r.recvDate),0)/rec.length):null;
-  const K=[["held","محجوزة الحين",held.length,old.length?old.length+" "+L("تحتاج متابعة"):""],["","إجمالي المخالفات",recs.length,""],["done","مستلمة",recs.length-held.length,""],
-    ["old","محجوزة أكثر من 30 يوم",old.length,""],["","هالشهر",recs.filter(r=>(r.violDate||"").startsWith(ym)).length,""],["","متوسط أيام الحجز",avg??"—",avg!=null?L("للبطايق المستلمة"):""]];
+  const K=[["held","محجوزة حالياً",held.length,old.length?old.length+" "+L("تحتاج متابعة"):""],["","إجمالي المخالفات",recs.length,""],["done","مستلمة",recs.length-held.length,""],
+    ["old","محجوزة أكثر من 30 يوم",old.length,""],["","هذا الشهر",recs.filter(r=>(r.violDate||"").startsWith(ym)).length,""],["","متوسط أيام الحجز",avg??"—",avg!=null?L("للبطاقات المستلمة"):""]];
   const KC={held:"#e6261f",done:"#00a05a",old:"#d48c00"};
   const now=new Date(),ms=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);ms.push({k:d.getFullYear()+"-"+pad(d.getMonth()+1),m:d.getMonth(),n:0})}
   recs.forEach(r=>{const x=ms.find(m=>(r.violDate||"").startsWith(m.k));if(x)x.n++});const mx=Math.max(1,...ms.map(m=>m.n));
@@ -245,7 +249,7 @@ function Main({lang,setLang,init,snapRef}){
   const emps=useMemo(()=>{const o={};recs.forEach(r=>{if(r.empNo)o[r.empNo]=r.empName});return o},[recs]);
 
   const cols=[
-    {title:L("المكان"),dataIndex:"loc",width:80,render:v=>html`<span class="loc">${v||"—"}</span>`},
+    {title:L("الموقع"),dataIndex:"loc",width:80,render:v=>html`<span class="loc">${v||"—"}</span>`},
     {title:L("الموظف"),key:"emp",render:(_,r)=>html`<span class="nm">${r.empName}</span><span class="s">${r.empNo}</span>`},
     {title:L("بطاقة نول"),key:"nol",render:(_,r)=>html`<span class="ltr">${r.nolNo}</span><span class="s">${r.nolType}</span>`},
     {title:L("صاحب البطاقة"),key:"own",responsive:["md"],render:(_,r)=>html`<span class="nm">${r.owner}</span><span class="s">${r.idNo?(r.idType==="Passport"?"PP ":"EID ")+r.idNo:""}</span>`},
@@ -276,34 +280,35 @@ function Main({lang,setLang,init,snapRef}){
   </div></header>
   <main>
     <${Row} gutter=${[12,12]}>${K.map(k=>{const on=k[0]&&st===k[0],red=k[0]==="held";
-      return html`<${Col} xs=${12} sm=${8} lg=${4} key=${k[1]}><${Card} ...${card} hoverable=${!!k[0]} className=${"kpi"+(on?" sel":"")} style=${red?{background:"#e6261f",borderColor:"#e6261f"}:null}
+      return html`<${Col} xs=${12} sm=${8} lg=${4} key=${k[1]}><${Card} ...${card} hoverable=${!!k[0]} className=${"kpi"+(on?" sel":"")} style=${red?{background:"#2563eb",borderColor:"#2563eb"}:null}
         onClick=${()=>{if(k[0])setSt(st===k[0]?"":k[0])}}>
         <${Statistic} title=${html`<span style=${red?{color:"#fff"}:null}>${L(k[1])}</span>`} value=${k[2]} valueStyle=${{fontWeight:800,fontSize:32,color:red?"#fff":KC[k[0]]}}/>
         ${k[3]?html`<${Typography.Text} style=${{fontSize:12.5,color:red?"#fff":token.colorTextSecondary}}>${k[3]}<//>`:null}
       <//><//>`})}<//>
 
     <${Row} gutter=${[12,12]}>
-      <${Col} xs=${24} md=${8}><${Card} title=${L("المخالفات آخر ٦ شهور")} style=${{height:"100%"}}>
-        <div class="vbars">${ms.map((m,i)=>html`<div class="vb" key=${m.k}><b>${m.n}</b><i style=${{height:m.n/mx*100+"%",background:i===5?"#e6261f":token.colorFillSecondary}}></i><span style=${{color:token.colorTextSecondary}}>${lang==="en"?MEN[m.m]:MAR[m.m]}</span></div>`)}</div>
+      <${Col} xs=${24} md=${8}><${Card} title=${L("المخالفات خلال آخر ٦ أشهر")} style=${{height:"100%"}}>
+        <div class="vbars">${ms.map((m,i)=>html`<div class="vb" key=${m.k}><b>${m.n}</b><i style=${{height:m.n/mx*100+"%",background:i===5?"#2563eb":token.colorFillSecondary}}></i><span style=${{color:token.colorTextSecondary}}>${lang==="en"?MEN[m.m]:MAR[m.m]}</span></div>`)}</div>
       <//><//>
-      <${Col} xs=${24} md=${8}><${Card} title=${L("مدة حجز البطايق")} style=${{height:"100%"}}>
-        <${Typography.Paragraph} type="secondary" style=${{fontSize:13}}>${L("البطايق اللي ما انستلمت للحين، حسب عدد الأيام")}<//>
+      <${Col} xs=${24} md=${8}><${Card} title=${L("مدة حجز البطاقات")} style=${{height:"100%"}}>
+        <${Typography.Paragraph} type="secondary" style=${{fontSize:13}}>${L("البطاقات التي لم تُستلم بعد، حسب عدد الأيام")}<//>
         <${Flex} vertical gap=${8}>${BK.map((b,i)=>html`<div class="hb" key=${b[0]}><span><bdi dir="ltr">${b[0]}</bdi> ${L("يوم")}</span><span class="tr" style=${{background:token.colorFillSecondary}}><i style=${{width:cnt[i]/hm*100+"%",background:b[3]}}></i></span><b>${cnt[i]}</b></div>`)}<//>
       <//><//>
-      <${Col} xs=${24} md=${8}><${Card} title=${L("الموظفين المكررين")} extra=${html`<${Typography.Text} type="secondary" style=${{fontSize:12.5}}>${L("أكثر من مخالفة وحدة")}<//>`} style=${{height:"100%"}}>
-        <${List} size="small" dataSource=${top} locale=${{emptyText:L("ما في موظف مكرر")}} renderItem=${x=>html`<${List.Item} extra=${html`<${Typography.Text} type="secondary" style=${{fontSize:12.5}}>${x.no}<//>`}>
-          <${Space}><${Tag} color="red" bordered=${false} style=${{fontWeight:800}}>${x.n}<//><span class="nm">${x.name}</span><//><//>`}/>
+      <${Col} xs=${24} md=${8}><${Card} title=${L("الموظفون المتكررون")} style=${{height:"100%"}}>
+        <${Typography.Paragraph} type="secondary" style=${{fontSize:13,marginBottom:4}}>${L("أكثر من مخالفة واحدة")}<//>
+        <${List} size="small" dataSource=${top} locale=${{emptyText:L("لا يوجد موظفون متكررون")}} renderItem=${x=>html`<${List.Item} extra=${html`<${Typography.Text} type="secondary" style=${{fontSize:12.5}}>${x.no}<//>`}>
+          <${Space}><${Tag} color="blue" bordered=${false} style=${{fontWeight:800}}>${x.n}<//><span class="nm">${x.name}</span><//><//>`}/>
       <//><//>
     <//>
 
     <${Card} ...${{styles:{body:{padding:0}}}}>
       <${Flex} wrap gap=${8} align="center" style=${{padding:14,borderBottom:"1px solid "+token.colorBorderSecondary}}>
-        <${Input.Search} id="q" allowClear size="large" value=${q} onChange=${e=>setQ(e.target.value)} placeholder=${L("بحث بالاسم، الرقم الوظيفي، رقم البطاقة، الهوية أو المكان…")} style=${{flex:"1 1 260px"}}/>
+        <${Input.Search} id="q" allowClear size="large" value=${q} onChange=${e=>setQ(e.target.value)} placeholder=${L("بحث بالاسم أو الرقم الوظيفي أو رقم البطاقة أو الهوية أو الموقع…")} style=${{flex:"1 1 260px"}}/>
         <${Segmented} size="large" value=${st} onChange=${setSt} options=${[["","الكل"],["held","محجوزة"],["old","محجوزة +30 يوم"],["done","مستلمة"]].map(([v,l])=>({value:v,label:L(l)}))}/>
         <${DatePicker.RangePicker} size="large" format="DD/MM/YYYY" placeholder=${[L("من"),L("إلى")]} allowEmpty=${[true,true]}
           value=${range?[range[0]?dayjs(range[0]):null,range[1]?dayjs(range[1]):null]:null}
           onChange=${v=>setRange(v&&(v[0]||v[1])?[v[0]?v[0].format("YYYY-MM-DD"):"",v[1]?v[1].format("YYYY-MM-DD"):""]:null)}/>
-        <${Select} size="large" value=${sort} onChange=${setSort} style=${{minWidth:170}} options=${[["new","الأحدث أولاً"],["old","الأقدم أولاً"],["loc","حسب مكان البطاقة"],["long","الأطول حجزاً"]].map(([v,l])=>({value:v,label:L(l)}))}/>
+        <${Select} size="large" value=${sort} onChange=${setSort} style=${{minWidth:170}} options=${[["new","الأحدث أولاً"],["old","الأقدم أولاً"],["loc","حسب موقع البطاقة"],["long","الأطول حجزاً"]].map(([v,l])=>({value:v,label:L(l)}))}/>
       <//>
       <div style=${{padding:"8px 14px",fontSize:13,color:token.colorTextSecondary}}>${list.length===recs.length?recs.length+" "+L("مخالفة"):list.length+" "+L("من أصل")+" "+recs.length+" "+L("مخالفة")}</div>
       <${Table} id="tbl" rowKey="id" columns=${cols} dataSource=${list} loading=${!ready} size="middle" scroll=${{x:"max-content"}}
@@ -315,10 +320,10 @@ function Main({lang,setLang,init,snapRef}){
 
   <${Drawer} open=${open} onClose=${closeForm} width=${dw} forceRender placement=${lang==="en"?"right":"left"}
     title=${editRec?L("تعديل: ")+(editRec.empName||""):L("إضافة مخالفة")}
-    footer=${html`<${Flex} gap=${8}><${Button} type="primary" size="large" block loading=${busy} onClick=${()=>form.submit()}>${editRec?L("حفظ التعديل"):L("إضافة للسجل")}<//><${Button} size="large" onClick=${closeForm}>${L("إلغاء")}<//><//>`}>
+    footer=${html`<${Flex} gap=${8}><${Button} type="primary" size="large" block loading=${busy} onClick=${()=>form.submit()}>${editRec?L("حفظ التعديل"):L("إضافة إلى السجل")}<//><${Button} size="large" onClick=${closeForm}>${L("إلغاء")}<//><//>`}>
     ${editRec?html`<${Alert} style=${{marginBottom:16}} type=${editRec.recvDate?"success":"error"} message=${html`<${StatusTag} r=${editRec}/>`}
-      action=${html`<${Space}>${editRec.recvDate?null:html`<${Button} icon=${Ico("CheckOutlined")} onClick=${markReceived}>${L("تم استلام البطاقة اليوم")}<//>`}
-        <${Popconfirm} title=${L("متأكد تحذف هذي المخالفة؟")} okText=${L("نعم، احذف")} cancelText=${L("لا")} okButtonProps=${{danger:true}} onConfirm=${()=>remove(editRec)}>
+      action=${html`<${Space}>${editRec.recvDate?null:html`<${Button} icon=${Ico("CheckOutlined")} onClick=${markReceived}>${L("تسجيل استلام البطاقة اليوم")}<//>`}
+        <${Popconfirm} title=${L("هل أنت متأكد من حذف هذه المخالفة؟")} okText=${L("نعم، احذف")} cancelText=${L("لا")} okButtonProps=${{danger:true}} onConfirm=${()=>remove(editRec)}>
           <${Button} danger icon=${Ico("DeleteOutlined")}>${L("حذف")}<//><//><//>`}/>`:null}
     <${Form} form=${form} layout="vertical" onFinish=${onFinish} autoComplete="off" requiredMark=${false}
       onFinishFailed=${({errorFields})=>{if(errorFields[0])form.scrollToField(errorFields[0].name)}}
@@ -326,27 +331,27 @@ function Main({lang,setLang,init,snapRef}){
         if("empNo" in ch){const r=recs.find(x=>x.empNo===String(ch.empNo).trim());if(r&&!form.getFieldValue("empName"))form.setFieldValue("empName",r.empName||"")}
         if("empName" in ch){const v=String(ch.empName||"").trim().toLowerCase(),r=recs.find(x=>(x.empName||"").toLowerCase()===v);if(r&&!form.getFieldValue("empNo"))form.setFieldValue("empNo",r.empNo||"")}}}>
       <${Card} size="small" title=${L("مدخل البيانات")} style=${{marginBottom:14,background:token.colorWarningBg,borderColor:token.colorWarningBorder}}>
-        <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="rName" label=${L("اسم المسؤول")} rules=${rules("اكتب اسم المسؤول")}><${Input} id="rName"/><//><//>
-          <${Col} span=${12}><${Form.Item} name="rId" label=${L("الرقم الوظيفي")} rules=${rules("اكتب الرقم الوظيفي")}><${Input} id="rId" dir="ltr" inputMode="numeric"/><//><//><//>
+        <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="rName" label=${L("اسم المسؤول")} rules=${rules("يرجى إدخال اسم المسؤول")}><${Input} id="rName"/><//><//>
+          <${Col} span=${12}><${Form.Item} name="rId" label=${L("الرقم الوظيفي")} rules=${rules("يرجى إدخال الرقم الوظيفي")}><${Input} id="rId" dir="ltr" inputMode="numeric"/><//><//><//>
       <//>
-      <${Card} size="small" title=${L("مكان البطاقة في الفايل")} style=${{marginBottom:14}}>
-        <${Form.Item} name="loc" extra=${L("يتعبى تلقائياً بالرقم التالي، وتقدر تغيّره (مثلاً B1 لفايل جديد).")} style=${{marginBottom:0}}
+      <${Card} size="small" title=${L("موقع البطاقة في الملف")} style=${{marginBottom:14}}>
+        <${Form.Item} name="loc" extra=${L("يُعبّأ تلقائياً بالرقم التالي، ويمكن تعديله (مثلاً B1 لملف جديد).")} style=${{marginBottom:0}}
           normalize=${v=>String(v||"").toUpperCase()}
-          rules=${[{validator:(_,v)=>{const l=normLoc(v);if(!l)return Promise.reject(L("اكتب مكان البطاقة في الفايل"));const d=recs.find(x=>normLoc(x.loc)===l&&x.id!==editId);
-            return d?Promise.reject(L("المكان ")+l+L(" مستخدم لبطاقة ")+(d.empName||"")):Promise.resolve()}}]}>
+          rules=${[{validator:(_,v)=>{const l=normLoc(v);if(!l)return Promise.reject(L("يرجى إدخال موقع البطاقة في الملف"));const d=recs.find(x=>normLoc(x.loc)===l&&x.id!==editId);
+            return d?Promise.reject(L("الموقع ")+l+L(" مستخدم مسبقاً لبطاقة ")+(d.empName||"")):Promise.resolve()}}]}>
           <${Input} id="loc" dir="ltr" placeholder="A1" size="large"/><//>
       <//>
       <${Card} size="small" title=${L("الموظف")} style=${{marginBottom:14}}>
         <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="empNo" label=${L("رقم الموظف")}>
-            <${AutoComplete} id="empNo" placeholder=${L("يكمّل الاسم تلقائياً")} style=${{direction:"ltr"}} filterOption=${(i,o)=>String(o.value).includes(i)}
+            <${AutoComplete} id="empNo" placeholder=${L("يُكمل الاسم تلقائياً")} style=${{direction:"ltr"}} filterOption=${(i,o)=>String(o.value).includes(i)}
               options=${Object.entries(emps).map(([n,m])=>({value:n,label:html`<span class="ltr">${n} — ${m}</span>`}))}
               onSelect=${v=>{if(!editId&&emps[v])form.setFieldValue("empName",emps[v])}}/><//><//>
-          <${Col} span=${12}><${Form.Item} name="empName" label=${L("اسم الموظف")} rules=${rules("اكتب اسم الموظف")}>
+          <${Col} span=${12}><${Form.Item} name="empName" label=${L("اسم الموظف")} rules=${rules("يرجى إدخال اسم الموظف")}>
             <${AutoComplete} id="empName" style=${{direction:"ltr"}} filterOption=${(i,o)=>String(o.value).toLowerCase().includes(i.toLowerCase())}
               options=${[...new Set(Object.values(emps).filter(Boolean))].map(m=>({value:m}))}/><//><//><//>
       <//>
       <${Card} size="small" title=${L("بيانات بطاقة نول")} style=${{marginBottom:14}}>
-        <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="nolNo" label=${L("رقم بطاقة نول")} rules=${rules("اكتب رقم بطاقة نول")}><${Input} id="nolNo" dir="ltr" inputMode="numeric"/><//><//>
+        <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="nolNo" label=${L("رقم بطاقة نول")} rules=${rules("يرجى إدخال رقم بطاقة نول")}><${Input} id="nolNo" dir="ltr" inputMode="numeric"/><//><//>
           <${Col} span=${12}><${Form.Item} name="nolType" label=${L("نوع البطاقة")}><${Select} id="nolType" allowClear options=${["Silver","Gold","Blue (Personal)","Red (Ticket)","Other"].map(v=>({value:v}))}/><//><//><//>
         <${Form.Item} name="owner" label=${L("صاحب البطاقة")}><${Input} id="owner" dir="ltr"/><//>
         <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="idType" label=${L("نوع الوثيقة")}><${Select} id="idType" options=${["Emirates ID","Passport"].map(v=>({value:v}))}/><//><//>
@@ -355,20 +360,20 @@ function Main({lang,setLang,init,snapRef}){
           <${Col} span=${12}><${Form.Item} name="userIdNo" label=${L("رقم هوية المستخدم")} style=${{marginBottom:0}}><${Input} id="userIdNo" dir="ltr"/><//><//><//>
       <//>
       <${Card} size="small" title=${L("التواريخ")} style=${{marginBottom:14}}>
-        <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="violDate" label=${L("تاريخ المخالفة")} rules=${[{required:true,message:L("اختر تاريخ المخالفة")}]}><${DatePicker} id="violDate" format="DD/MM/YYYY" style=${{width:"100%"}}/><//><//>
+        <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="violDate" label=${L("تاريخ المخالفة")} rules=${[{required:true,message:L("يرجى اختيار تاريخ المخالفة")}]}><${DatePicker} id="violDate" format="DD/MM/YYYY" style=${{width:"100%"}}/><//><//>
           <${Col} span=${12}><${Form.Item} name="recvDate" label=${L("تاريخ استلام البطاقة")} dependencies=${["violDate"]}
             rules=${[({getFieldValue})=>({validator:(_,v)=>{const a=getFieldValue("violDate");return v&&a&&v.isBefore(a,"day")?Promise.reject(L("تاريخ الاستلام قبل تاريخ المخالفة!")):Promise.resolve()}})]}>
             <${DatePicker} id="recvDate" format="DD/MM/YYYY" style=${{width:"100%"}}/><//><//><//>
-        <${Typography.Text} type="secondary" style=${{fontSize:12.5}}>${L("اترك تاريخ الاستلام فاضي إذا البطاقة ما انستلمت بعد.")}<//>
+        <${Typography.Text} type="secondary" style=${{fontSize:12.5}}>${L("اترك تاريخ الاستلام فارغاً إذا لم تُستلم البطاقة بعد.")}<//>
       <//>
       <${Card} size="small" title=${L("أوراق المخالفة")} style=${{marginBottom:14}}>
         <${Upload} listType="picture-card" multiple accept="image/*,application/pdf" fileList=${files} disabled=${!hasAssets}
-          beforeUpload=${f=>{if(!/^image\/|^application\/pdf$/.test(f.type)){message.error(L("الملف لازم يكون صورة أو PDF"));return Upload.LIST_IGNORE}return false}}
+          beforeUpload=${f=>{if(!/^image\/|^application\/pdf$/.test(f.type)){message.error(L("يجب أن يكون الملف صورة أو PDF"));return Upload.LIST_IGNORE}return false}}
           onChange=${({fileList})=>setFiles(fileList)} showUploadList=${{showRemoveIcon:hasAssets,showPreviewIcon:false}}
           isImageUrl=${f=>f.doc?/^image/.test(f.doc.type||""):/^image\//.test(f.type||"")}>
           ${hasAssets?html`<div>${Ico("PaperClipOutlined")}<div style=${{marginTop:6,fontSize:12.5}}>${L("إضافة صورة أو PDF")}</div></div>`:null}
         <//>
-        <${Typography.Text} type="secondary" style=${{fontSize:12.5}}>${hasAssets?L("تقدر تصوّر الورقة بالجوال مباشرة أو تختار صورة/PDF. تنحفظ مع المخالفة لما تضغط إضافة."):L("رفع الأوراق متاح لصاحب السجل فقط.")}<//>
+        <${Typography.Text} type="secondary" style=${{fontSize:12.5}}>${hasAssets?L("يمكنك تصوير الورقة بالهاتف مباشرة أو اختيار صورة أو ملف PDF، وتُحفظ مع المخالفة عند الضغط على إضافة."):L("رفع الأوراق متاح لمالك السجل فقط.")}<//>
       <//>
       <${Form.Item} name="notes" label=${L("ملاحظات")}><${Input.TextArea} id="notes" dir="ltr" autoSize=${{minRows:1,maxRows:4}}/><//>
     <//>
@@ -385,7 +390,7 @@ function Root({init}){
   useEffect(()=>{const r=document.documentElement;r.lang=lang;r.dir=lang==="en"?"ltr":"rtl";document.title=L("سجل مخالفات بطاقات نول")},[lang]);
   useEffect(()=>{window.claude?.hot?.snapshot?.(()=>snapRef.current?snapRef.current():{})},[]);
   return html`<${ConfigProvider} direction=${lang==="en"?"ltr":"rtl"} locale=${LOCALES[lang]}
-    theme=${{algorithm:dark?theme.darkAlgorithm:theme.defaultAlgorithm,token:{colorPrimary:"#c8102e",colorLink:"#0a5cff",fontFamily:FONT,borderRadius:10,fontSize:15,controlHeight:40}}}>
+    theme=${{algorithm:dark?theme.darkAlgorithm:theme.defaultAlgorithm,token:{colorPrimary:"#2563eb",colorLink:"#2563eb",fontFamily:FONT,borderRadius:10,fontSize:15,controlHeight:40}}}>
     <${App}><${Main} lang=${lang} setLang=${setLang} init=${init} snapRef=${snapRef}/><//><//>`}
 
 const start=d=>ReactDOM.createRoot(document.getElementById("root")).render(html`<${Root} init=${d||{}}/>`);
