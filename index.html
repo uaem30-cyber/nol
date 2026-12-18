@@ -43,7 +43,16 @@ main{max-width:1320px;margin:0 auto;padding:20px;display:grid;gap:18px}
 .hb b{text-align:end;font-variant-numeric:tabular-nums}
 .ltr{direction:ltr;unicode-bidi:isolate}
 .loc{font-weight:800;font-size:17px;color:#2563eb;direction:ltr;unicode-bidi:isolate}
-.nm{font-weight:600;display:block;direction:ltr;text-align:start}
+.nm{font-weight:600;display:block;direction:ltr;text-align:start;font-size:14px;line-height:1.35}
+.num{font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.idt{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:12px;white-space:nowrap;opacity:.85}
+.idt i{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px;background:rgba(37,99,235,.12);color:#2563eb}
+.ntag{margin:4px 0 0!important;font-size:11px!important;line-height:18px!important;padding:0 6px!important}
+.stc{display:grid;justify-items:start;gap:3px}.stc .ant-tag{margin:0;font-weight:600}.stc small{font-size:11.5px;opacity:.65;white-space:nowrap}
+#tbl .ant-table-thead>tr>th{font-size:12.5px;font-weight:700;white-space:nowrap}
+#tbl .ant-table-tbody>tr>td{vertical-align:top;padding:12px 8px!important}
+#tbl .ant-table-thead>tr>th{padding:10px 8px!important}
+#tbl .ant-table-tbody>tr>td:first-child,#tbl .ant-table-thead>tr>th:first-child{padding-inline-start:14px!important}
 .s{display:block;opacity:.65;font-size:12.5px;direction:ltr;text-align:start}
 .ant-table-tbody tr{cursor:pointer}
 #loc{font-weight:800;font-size:20px;color:#2563eb;text-transform:uppercase}
@@ -92,7 +101,7 @@ const EN={"سجل مخالفات بطاقات نول":"Nol Card Violations Regis
 "إجمالي المخالفات":"Total violations","محجوزة حالياً":"Held now","هذا الشهر":"This month","متوسط أيام الحجز":"Avg. days held","محجوزة أكثر من 30 يوم":"Held over 30 days","يوم":"days","منذ اليوم":"since today","يوم واحد":"1 day","للبطاقات المستلمة":"for received cards","تحتاج متابعة":"need follow-up",
 "مخالفة":"violation(s)","من أصل":"of","إضافة مخالفة":"Add violation","مدخل البيانات":"Data entered by","اسم المسؤول":"Supervisor name","الرقم الوظيفي":"Employee no.","موقع البطاقة في الملف":"Card location in file",
 "يُعبّأ تلقائياً بالرقم التالي، ويمكن تعديله (مثلاً B1 لملف جديد).":"Filled automatically with the next number; you can change it (e.g. B1 for a new file).","رقم الموظف":"Employee no.","يُكمل الاسم تلقائياً":"Fills the name automatically","اسم الموظف":"Employee name",
-"بيانات بطاقة نول":"Nol card details","رقم بطاقة نول":"Nol card no.","نوع البطاقة":"Card type","نوع الوثيقة":"Document type","رقم هوية / جواز صاحب البطاقة":"Owner ID / Passport no.","رقم هوية المستخدم":"User ID no.",
+"بيانات بطاقة نول":"Nol card details","رقم بطاقة نول":"Nol card no.","نوع البطاقة":"Card type","نوع الوثيقة":"Document type","رقم هوية / جواز صاحب البطاقة":"Owner ID / Passport no.","رقم هوية المستخدم":"User ID no.","هوية":"EID","جواز":"Passport","نوع وثيقة المستخدم":"User document type","رقم هوية / جواز المستخدم":"User ID / Passport no.",
 "التواريخ":"Dates","تاريخ استلام البطاقة":"Card received date","اترك تاريخ الاستلام فارغاً إذا لم تُستلم البطاقة بعد.":"Leave the received date empty if the card hasn't been received yet.",
 "أوراق المخالفة":"Violation papers","إضافة صورة أو PDF":"Add photo or PDF","يمكنك تصوير الورقة بالهاتف مباشرة أو اختيار صورة أو ملف PDF، وتُحفظ مع المخالفة عند الضغط على إضافة.":"Take a photo of the paper with your phone or choose an image/PDF. It's saved with the violation when you press Add.",
 "إضافة إلى السجل":"Add to register","إلغاء":"Cancel","انسخ النص من المربع":"Copy the text from the box","إغلاق":"Close",
@@ -131,7 +140,7 @@ const localAssets={
 function saveBlob(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 const toDataUrl=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(b)});
 
-const F=["loc","empNo","empName","nolNo","nolType","owner","idType","idNo","cardUser","userIdNo","violDate","recvDate","notes"];
+const F=["loc","empNo","empName","nolNo","nolType","owner","idType","idNo","cardUser","userIdType","userIdNo","violDate","recvDate","notes"];
 const DATES=["violDate","recvDate"];
 const toForm=v=>{const o={...v};DATES.forEach(k=>o[k]=v[k]?dayjs(v[k]):null);return o};
 const fromForm=v=>{const o={...v};DATES.forEach(k=>o[k]=v[k]&&v[k].format?v[k].format("YYYY-MM-DD"):(typeof v[k]==="string"?v[k]:""));return o};
@@ -148,22 +157,29 @@ async function shrink(f){if(!/^image\/(jpeg|png|webp)/.test(f.type))return f;try
   if(m===1&&f.size<1.5e6)return f;const c=document.createElement("canvas");c.width=Math.round(bm.width*m);c.height=Math.round(bm.height*m);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
   return await new Promise(r=>c.toBlob(b=>r(b||f),"image/jpeg",.85))}catch(e){return f}}
 
-function waText(list,rp){let t=`*Nol Card Violations — ${fmt(today())}*\n`;list.forEach((r,i)=>{t+=`${i+1}. ${r.loc?"["+r.loc+"] ":""}${r.empName} (${r.empNo}) — Nol ${r.nolNo}${r.nolType?" "+r.nolType:""} — Owner: ${r.owner||"-"} — ${r.idType==="Passport"?"PP":"EID"} ${r.idNo||"-"} — User: ${r.cardUser||"-"}${r.userIdNo?" (ID "+r.userIdNo+")":""} — Violation ${fmt(r.violDate)} — ${r.recvDate?"Received "+fmt(r.recvDate):"HELD "+(heldDays(r)??"")+" days"}\n`});
+function waText(list,rp){let t=`*Nol Card Violations — ${fmt(today())}*\n`;list.forEach((r,i)=>{t+=`${i+1}. ${r.loc?"["+r.loc+"] ":""}${r.empName} (${r.empNo}) — Nol ${r.nolNo}${r.nolType?" "+r.nolType:""} — Owner: ${r.owner||"-"} — ${r.idType==="Passport"?"PP":"EID"} ${r.idNo||"-"} — User: ${r.cardUser||"-"}${r.userIdNo?" ("+(r.userIdType==="Passport"?"PP":"EID")+" "+r.userIdNo+")":""} — Violation ${fmt(r.violDate)} — ${r.recvDate?"Received "+fmt(r.recvDate):"HELD "+(heldDays(r)??"")+" days"}\n`});
   if(rp&&rp.name)t+=`\nPrepared by: ${rp.name}${rp.id?" ("+rp.id+")":""}`;return t.trim()}
 
-const HEAD=["S.No","File Loc.","Emp No.","Employee Name","Nol Card No.","Card Type","Card Owner","Owner ID / PP","Card User","User ID","Violation Date","Card Received","Days","Papers","Remarks"];
+const HEAD=["S.No","File Loc.","Emp No.","Employee Name","Nol Card No.","Card Type","Card Owner","Owner ID / PP","Card User","User ID / PP","Violation Date","Card Received","Days","Papers","Remarks"];
 function excelData(list){const N=HEAD.length,thin={style:"thin",color:{rgb:"000000"}},B={top:thin,bottom:thin,left:thin,right:thin};
   const base={font:{name:"Arial",sz:10},alignment:{horizontal:"center",vertical:"center",wrapText:true},border:B};
   const fill=(c,x)=>({...base,...(x||{}),fill:{patternType:"solid",fgColor:{rgb:c}}});
   const aoa=[],sty=[];const t=Array(N).fill("");t[0]="Nol Card Violations Register — "+fmt(today());aoa.push(t);sty.push(Array(N).fill(fill("C8102E",{font:{name:"Arial",sz:12,bold:true,color:{rgb:"FFFFFF"}}})));
   aoa.push(HEAD);sty.push(Array(N).fill(fill("F2F2F2",{font:{name:"Arial",sz:10,bold:true}})));
-  list.forEach((r,i)=>{const hd=heldDays(r);aoa.push([i+1,r.loc,r.empNo,r.empName,r.nolNo,r.nolType,r.owner,(r.idType==="Passport"?"PP ":"")+(r.idNo||""),r.cardUser,r.userIdNo,fmt(r.violDate),r.recvDate?fmt(r.recvDate):"Held",r.recvDate&&r.violDate?days(r.violDate,r.recvDate):hd??"",(r.docs||[]).length||"",r.notes]);
+  list.forEach((r,i)=>{const hd=heldDays(r);aoa.push([i+1,r.loc,r.empNo,r.empName,r.nolNo,r.nolType,r.owner,(r.idType==="Passport"?"PP ":"")+(r.idNo||""),r.cardUser,(r.userIdType==="Passport"?"PP ":"")+(r.userIdNo||""),fmt(r.violDate),r.recvDate?fmt(r.recvDate):"Held",r.recvDate&&r.violDate?days(r.violDate,r.recvDate):hd??"",(r.docs||[]).length||"",r.notes]);
     const s=Array(N).fill(base);s[1]=fill("DDEBF7",{font:{name:"Arial",sz:11,bold:true}});s[3]=fill("FFFF00",{alignment:{horizontal:"left",vertical:"center"}});s[4]=fill("C6E0B4");
     s[11]=r.recvDate?fill("C6EFCE",{font:{name:"Arial",sz:10,color:{rgb:"006100"}}}):fill("FFC7CE",{font:{name:"Arial",sz:10,bold:true,color:{rgb:"9C0006"}}});sty.push(s)});
   const ws=XLSX.utils.aoa_to_sheet(aoa);aoa.forEach((row,ri)=>row.forEach((v,ci)=>{const a=XLSX.utils.encode_cell({r:ri,c:ci});if(!ws[a])ws[a]={t:"s",v:""};ws[a].s=sty[ri][ci]}));
   ws["!merges"]=[{s:{r:0,c:0},e:{r:0,c:N-1}}];ws["!cols"]=[6,10,12,30,20,14,26,22,26,22,15,15,8,8,30].map(w=>({wch:w}));ws["!rows"]=[{hpt:22},{hpt:20}];
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Nol Violations");return new Uint8Array(XLSX.write(wb,{type:"array",bookType:"xlsx"}))}
 
+const fmtEid=v=>{const d=String(v||"").replace(/\D/g,"");return /^784\d{12}$/.test(d)?d.slice(0,3)+"-"+d.slice(3,7)+"-"+d.slice(7,14)+"-"+d.slice(14):String(v||"")};
+const fmtDoc=(t,v)=>t==="Passport"?String(v||""):fmtEid(v);
+const NOLC={"Silver":"default","Gold":"gold","Blue (Personal)":"blue","Red (Ticket)":"red"};
+function Person({name,t,v}){return html`<span class="nm">${name||"—"}</span>${v?html`<span class="idt"><i>${t==="Passport"?L("جواز"):L("هوية")}</i><span class="ltr">${fmtDoc(t,v)}</span></span>`:null}`}
+function StatusCell({r}){const hd=heldDays(r);
+  if(r.recvDate)return html`<div class="stc"><${Tag} color="success" bordered=${false}>${L("مستلمة")}<//><small class="ltr">${fmt(r.recvDate)}</small></div>`;
+  return html`<div class="stc"><${Tag} color=${hd>30?"#e6261f":"error"} bordered=${false}>${L("محجوزة")}<//><small>${hd==null?"":hd<=0?L("منذ اليوم"):hd===1?L("يوم واحد"):hd+" "+L("يوم")}</small></div>`}
 function StatusTag({r}){const hd=heldDays(r);
   if(r.recvDate)return html`<${Tag} color="success" bordered=${false}>${L("مستلمة")} · <span class="ltr">${fmt(r.recvDate)}</span><//>`;
   return html`<${Tag} color=${hd>30?"#e6261f":"error"} bordered=${false}>${L("محجوزة")}${hd==null?"":hd<=0?" · "+L("منذ اليوم"):hd===1?" · "+L("يوم واحد"):" · "+hd+" "+L("يوم")}<//>`}
@@ -199,7 +215,7 @@ function Main({lang,setLang,init,snapRef}){
 
   function openForm(id,draft){const r=id?recs.find(x=>x.id===id):null;if(id&&!r)return;const resp=ls.get("nol_resp")||{};
     const base=r?{...r}:{idType:"Emirates ID",violDate:today(),loc:nextLoc(recs)};
-    form.resetFields();form.setFieldsValue(toForm({...base,idType:base.idType||"Emirates ID",rName:resp.name||"",rId:resp.id||"",...(draft||{})}));
+    form.resetFields();form.setFieldsValue(toForm({...base,idType:base.idType||"Emirates ID",userIdType:base.userIdType||"Emirates ID",rName:resp.name||"",rId:resp.id||"",...(draft||{})}));
     setFiles((r?.docs||[]).map(d=>({uid:"o-"+d.id,name:d.name||"PDF",status:"done",url:docUrl(d.id),thumbUrl:/^image/.test(d.type||"")?docUrl(d.id):undefined,doc:d})));
     setEditId(id||null);setOpen(true)}
   function closeForm(){setOpen(false);setEditId(null)}
@@ -258,15 +274,15 @@ function Main({lang,setLang,init,snapRef}){
   const emps=useMemo(()=>{const o={};recs.forEach(r=>{if(r.empNo)o[r.empNo]=r.empName});return o},[recs]);
 
   const cols=[
-    {title:L("الموقع"),dataIndex:"loc",width:80,render:v=>html`<span class="loc">${v||"—"}</span>`},
+    {title:L("الموقع"),dataIndex:"loc",width:54,render:v=>html`<span class="loc">${v||"—"}</span>`},
     {title:L("الموظف"),key:"emp",render:(_,r)=>html`<span class="nm">${r.empName}</span><span class="s">${r.empNo}</span>`},
-    {title:L("بطاقة نول"),key:"nol",render:(_,r)=>html`<span class="ltr">${r.nolNo}</span><span class="s">${r.nolType}</span>`},
-    {title:L("صاحب البطاقة"),key:"own",responsive:["md"],render:(_,r)=>html`<span class="nm">${r.owner}</span><span class="s">${r.idNo?(r.idType==="Passport"?"PP ":"EID ")+r.idNo:""}</span>`},
-    {title:L("مستخدم البطاقة"),key:"usr",responsive:["lg"],render:(_,r)=>html`<span class="nm">${r.cardUser}</span><span class="s">${r.userIdNo?"ID "+r.userIdNo:""}</span>`},
-    {title:L("تاريخ المخالفة"),dataIndex:"violDate",width:120,render:v=>html`<span class="ltr">${fmt(v)}</span>`},
-    {title:L("الحالة"),key:"st",render:(_,r)=>html`<${StatusTag} r=${r}/>`},
-    {title:L("الأوراق"),key:"docs",width:80,responsive:["lg"],render:(_,r)=>(r.docs||[]).length?html`<span>${Ico("PaperClipOutlined")} ${r.docs.length}</span>`:""},
-    {title:L("ملاحظات"),dataIndex:"notes",responsive:["xl"],ellipsis:true}];
+    {title:L("بطاقة نول"),key:"nol",render:(_,r)=>html`<span class="nm num">${r.nolNo}</span>${r.nolType?html`<${Tag} className="ntag" color=${NOLC[r.nolType]||"default"} bordered=${false}>${r.nolType}<//>`:null}`},
+    {title:L("صاحب البطاقة"),key:"own",render:(_,r)=>html`<${Person} name=${r.owner} t=${r.idType} v=${r.idNo}/>`},
+    {title:L("مستخدم البطاقة"),key:"usr",render:(_,r)=>html`<${Person} name=${r.cardUser} t=${r.userIdType} v=${r.userIdNo}/>`},
+    {title:L("تاريخ المخالفة"),dataIndex:"violDate",width:84,render:v=>html`<span class="ltr num">${fmt(v)}</span>`},
+    {title:L("الحالة"),key:"st",width:76,render:(_,r)=>html`<${StatusCell} r=${r}/>`},
+    {title:L("الأوراق"),key:"docs",width:70,responsive:["xl"],render:(_,r)=>(r.docs||[]).length?html`<span>${Ico("PaperClipOutlined")} ${r.docs.length}</span>`:""},
+    {title:L("ملاحظات"),dataIndex:"notes",responsive:["xxl"],ellipsis:true}];
 
   const editRec=editId?recs.find(x=>x.id===editId):null;
   const dw=Math.min(560,typeof innerWidth==="number"?innerWidth:560);
@@ -321,7 +337,7 @@ function Main({lang,setLang,init,snapRef}){
         <${Select} size="large" value=${sort} onChange=${setSort} style=${{minWidth:170}} options=${[["new","الأحدث أولاً"],["old","الأقدم أولاً"],["loc","حسب موقع البطاقة"],["long","الأطول حجزاً"]].map(([v,l])=>({value:v,label:L(l)}))}/>
       <//>
       <div style=${{padding:"8px 14px",fontSize:13,color:token.colorTextSecondary}}>${list.length===recs.length?recs.length+" "+L("مخالفة"):list.length+" "+L("من أصل")+" "+recs.length+" "+L("مخالفة")}</div>
-      <${Table} id="tbl" rowKey="id" columns=${cols} dataSource=${list} loading=${!ready} size="middle" scroll=${{x:"max-content"}}
+      <${Table} id="tbl" rowKey="id" columns=${cols} dataSource=${list} loading=${!ready} size="small" scroll=${{x:"max-content"}}
         pagination=${{pageSize:25,hideOnSinglePage:true,showSizeChanger:false}}
         locale=${{emptyText:recs.length?L("لا توجد نتائج مطابقة"):L("لا توجد مخالفات مسجلة بعد — اضغط «مخالفة جديدة»")}}
         onRow=${r=>({onClick:()=>openForm(r.id),onKeyDown:e=>{if(e.key==="Enter")openForm(r.id)},tabIndex:0})}/>
@@ -366,8 +382,9 @@ function Main({lang,setLang,init,snapRef}){
         <${Form.Item} name="owner" label=${L("صاحب البطاقة")}><${Input} id="owner" dir="ltr"/><//>
         <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="idType" label=${L("نوع الوثيقة")}><${Select} id="idType" options=${["Emirates ID","Passport"].map(v=>({value:v}))}/><//><//>
           <${Col} span=${12}><${Form.Item} name="idNo" label=${L("رقم هوية / جواز صاحب البطاقة")}><${Input} id="idNo" dir="ltr"/><//><//><//>
-        <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="cardUser" label=${L("مستخدم البطاقة")} style=${{marginBottom:0}}><${Input} id="cardUser" dir="ltr"/><//><//>
-          <${Col} span=${12}><${Form.Item} name="userIdNo" label=${L("رقم هوية المستخدم")} style=${{marginBottom:0}}><${Input} id="userIdNo" dir="ltr"/><//><//><//>
+        <${Form.Item} name="cardUser" label=${L("مستخدم البطاقة")}><${Input} id="cardUser" dir="ltr"/><//>
+        <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="userIdType" label=${L("نوع وثيقة المستخدم")} style=${{marginBottom:0}}><${Select} id="userIdType" options=${["Emirates ID","Passport"].map(v=>({value:v}))}/><//><//>
+          <${Col} span=${12}><${Form.Item} name="userIdNo" label=${L("رقم هوية / جواز المستخدم")} style=${{marginBottom:0}}><${Input} id="userIdNo" dir="ltr"/><//><//><//>
       <//>
       <${Card} size="small" title=${L("التواريخ")} style=${{marginBottom:14}}>
         <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="violDate" label=${L("تاريخ المخالفة")} rules=${[{required:true,message:L("يرجى اختيار تاريخ المخالفة")}]}><${DatePicker} id="violDate" format="DD/MM/YYYY" style=${{width:"100%"}}/><//><//>
