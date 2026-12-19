@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سجل مخالفات بطاقات نول</title>
-<meta name="claude:search" content="A dashboard for Nol card violations built with Ant Design: a sky-blue header band with white buttons, statistic cards for held and received cards, a monthly bar chart, an ageing chart for held cards and a list of repeat employees, above a searchable, paginated table. Each case holds a file location code such as A1, employee, card number and type, owner and user with their IDs, violation and received dates, remarks and attached violation papers; a drawer form adds and edits cases. It switches between Arabic and English, copies WhatsApp text and downloads Excel. Also called a Nol card log or fare card confiscation tracker.">
+<meta name="claude:search" content="A dashboard for Nol card violations built with Ant Design: a light sky-blue header with a round logo, bell and user chip above a sticky navigation bar (dashboard, register violation, violations register, card inquiry), statistic cards for held and received cards, a monthly bar chart, an ageing chart for held cards and a list of repeat employees, above a searchable, paginated table. Each case holds a file location code such as A1, employee, card number and type, owner and user with their IDs, violation and received dates, remarks and attached violation papers; a drawer form adds and edits cases. It switches between Arabic and English, copies WhatsApp text and downloads Excel. Also called a Nol card log or fare card confiscation tracker.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f6fb,#0e1116);--ink:light-dark(#14171c,#e9ecf1)}
@@ -9,28 +9,33 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Figtree","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 .boot{max-width:1320px;margin:0 auto;padding:40px 20px;font-size:18px}
-.band{background:light-dark(#0ea5e9,#0369a1);color:#fff;box-shadow:0 6px 24px -12px rgba(14,165,233,.6)}
-.band .in{max-width:1320px;margin:0 auto;padding:10px 20px 18px;display:flex;gap:16px 20px;align-items:flex-start;justify-content:space-between}
-.band .main{display:grid;gap:12px;flex:1}
-.band .ant-btn{font-size:13.5px}
-.band h1{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.05;font-weight:800;color:#fff}
-.band .sub{margin:4px 0 0;opacity:.85;font-size:13px}
-.util{background:rgba(0,0,0,.14);font-size:12.5px;color:rgba(255,255,255,.9)}
-.util .uin{max-width:1320px;margin:0 auto;padding:4px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.util .ant-segmented{padding:2px!important}
-.util .uact{display:flex;align-items:center;gap:8px}
-.band .lng .ant-btn.new{font-size:12px!important;height:24px;padding:0 10px;font-weight:700}
-.util .ant-segmented-item-label{font-size:11.5px;min-height:20px;line-height:20px;padding:0 9px;font-weight:600}
-.band .lng{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none;order:2}
-@media(max-width:640px){.band .in{flex-direction:column;align-items:stretch}.band .lng{order:-1}}
-.band .ant-btn{color:#fff!important;border-color:rgba(255,255,255,.55)!important;background:rgba(255,255,255,.12)!important;font-weight:600}
-.band .ant-btn:hover{background:rgba(255,255,255,.24)!important;border-color:#fff!important}
-.band .ant-btn.new{background:#fff!important;color:#0284c7!important;border-color:#fff!important;font-weight:800}
-.band .ant-btn.new:hover{background:#e0f2fe!important}
-.band .ant-segmented{background:rgba(255,255,255,.15)!important;padding:3px}
-.band .ant-segmented-item{color:#fff!important}
-.band .ant-segmented-item-selected,.band .ant-segmented-thumb{background:#fff!important}
-.band .ant-segmented-item-selected{color:#0284c7!important;font-weight:700}
+:root{--hd1:#cfe9f9;--hd2:#eaf6fd;--hink:#0b2a4a;--navy:#0b3a66;--nav:#f2f9fe;--navb:#d4e9f6;--acc:#0284c7}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--hd1:#0b2741;--hd2:#0f3454;--hink:#e6f2fb;--navy:#0b3a66;--nav:#0b2033;--navb:#1a3851;--acc:#38bdf8}}
+:root[data-theme=dark]{--hd1:#0b2741;--hd2:#0f3454;--hink:#e6f2fb;--navy:#0b3a66;--nav:#0b2033;--navb:#1a3851;--acc:#38bdf8}
+html{scroll-padding-top:64px}
+.hdr{background:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 2px,transparent 2px 16px),linear-gradient(90deg,var(--hd1),var(--hd2));color:var(--hink)}
+.hin{max-width:1320px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.logo{width:62px;height:62px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:28px;flex:none;box-shadow:0 0 0 4px rgba(255,255,255,.75),0 8px 18px -8px rgba(11,58,102,.7)}
+.ttl h1{margin:0;font-size:clamp(18px,2.2vw,24px);line-height:1.2;font-weight:800;color:var(--hink)}
+.ttl .en{display:block;margin-top:4px;font-size:11px;letter-spacing:2px;font-weight:700;opacity:.8}
+.sp{flex:1}
+.hact{display:flex;align-items:center;gap:12px}
+.bell{width:40px;height:40px;border-radius:50%;border:0;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:17px;cursor:pointer}
+.bell:hover{filter:brightness(1.25)}
+.user{display:flex;align-items:center;gap:8px;background:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.08));border-radius:999px;padding:4px 4px 4px 14px;font-weight:600;font-size:14px;color:var(--hink);white-space:nowrap}
+:root[dir=ltr] .user{padding:4px 14px 4px 4px}
+.user .av{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.lsw.ant-segmented{background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.08))!important;padding:2px!important}
+.lsw .ant-segmented-item-label{font-size:11.5px;min-height:22px;line-height:22px;padding:0 9px;font-weight:700}
+.lsw .ant-segmented-item-selected{background:var(--navy)!important;color:#fff!important}
+.lsw .ant-segmented-thumb{background:var(--navy)!important}
+.nav{background:var(--nav);border-bottom:1px solid var(--navb);position:sticky;top:0;z-index:20}
+.nin{max-width:1320px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:26px;overflow-x:auto;scrollbar-width:none}
+.nav button{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:0 2px;min-height:46px;display:flex;align-items:center;gap:7px;font:inherit;font-size:14px;font-weight:600;color:var(--hink);cursor:pointer;white-space:nowrap}
+.nav button:hover{color:var(--acc)}
+.nav button.on{color:var(--acc);border-bottom-color:var(--acc)}
+.nav .stat{flex:none;font-size:12px;opacity:.65;white-space:nowrap}
+@media(max-width:640px){.hin{flex-wrap:wrap;gap:10px}.logo{width:48px;height:48px;font-size:22px}.ttl .en{font-size:9.5px;letter-spacing:1px}.hact{width:100%;justify-content:flex-end}.user .un{display:none}.user{padding:4px!important}.nav .stat{display:none}.nin{gap:18px}}
 main{max-width:1320px;margin:0 auto;padding:20px;display:grid;gap:18px}
 .kpi{cursor:pointer;height:100%}
 .kpi.sel{outline:3px solid #f5a524;outline-offset:-1px}
@@ -88,7 +93,7 @@ const fatal=failed.filter(g=>g!=="XLSX");
 if(fatal.length){document.getElementById("root").innerHTML='<p class="boot">تعذّر تحميل المكتبات: '+fatal.join(", ")+' — يرجى تحديث الصفحة.<br>Couldn\'t load: '+fatal.join(", ")+' — please reload.</p>'}else{
 const {createElement,useState,useEffect,useMemo,useRef}=React;
 const html=htm.bind(createElement);
-const {ConfigProvider,theme,App,Button,Card,Statistic,Row,Col,Table,Tag,Input,Segmented,DatePicker,Select,Drawer,Form,Space,Popconfirm,Upload,Modal,List,AutoComplete,Flex,Typography,Alert,Progress}=antd;
+const {ConfigProvider,theme,App,Button,Card,Statistic,Row,Col,Table,Tag,Input,Segmented,DatePicker,Select,Drawer,Form,Space,Popconfirm,Upload,Modal,List,AutoComplete,Flex,Typography,Alert,Progress,Badge}=antd;
 const IC=window.icons||{};const Ico=n=>IC[n]?html`<${IC[n]}/>`:null;
 const LOCALES={ar:antd.locales&&antd.locales.ar_EG,en:antd.locales&&antd.locales.en_US};
 const FONT='"Figtree","IBM Plex Sans Arabic",system-ui,sans-serif';
@@ -112,7 +117,7 @@ const EN={"سجل مخالفات بطاقات نول":"Nol Card Violations Regis
 "تاريخ الاستلام قبل تاريخ المخالفة!":"The received date is before the violation date!","تعذّر التحميل":"Couldn't load","تعذّر تحميل مكتبة Excel":"Couldn't load the Excel library","تعذّر حفظ الملف":"Couldn't save the file","تعذّر رفع الأوراق، يرجى المحاولة مرة أخرى":"Couldn't upload the papers, please try again",
 "تم الحذف":"Deleted","تم النسخ — يمكنك لصقه في واتساب":"Copied — paste it in WhatsApp","تم تسجيل الاستلام":"Marked as received","تم حفظ التعديل":"Changes saved","تم حفظ الملف":"File saved","تمت إضافة ":"Added ","جارٍ الحفظ…":"Saving…","جارٍ رفع الأوراق…":"Uploading papers…",
 "رفع الأوراق متاح لمالك السجل فقط.":"Only the register owner can upload papers.",
-"لا توجد مخالفات مسجلة بعد — اضغط «مخالفة جديدة»":"No violations yet — press “New violation”","لا توجد نتائج مطابقة":"No matching results","لم يُحذف — ":"Not deleted — ","لم يُحفظ — ":"Not saved — ","لا توجد بيانات":"No data","محفوظ على هذا الجهاز":"Saved on this device","محفوظ ✓":"Saved ✓","نوع الملف غير مدعوم":"File type not supported","نسخة احتياطية":"Backup","استيراد":"Import","تم استيراد ":"Imported ","الملف ليس نسخة احتياطية صالحة":"This file isn't a valid backup"};
+"لا توجد مخالفات مسجلة بعد — اضغط «مخالفة جديدة»":"No violations yet — press “New violation”","لا توجد نتائج مطابقة":"No matching results","لم يُحذف — ":"Not deleted — ","لم يُحفظ — ":"Not saved — ","لا توجد بيانات":"No data","محفوظ على هذا الجهاز":"Saved on this device","محفوظ ✓":"Saved ✓","نوع الملف غير مدعوم":"File type not supported","منظومة مخالفات بطاقات نول":"Nol Card Violations Management System","لوحة التحكم":"Dashboard","تسجيل مخالفة":"Register violation","سجل المخالفات":"Violations register","الاستعلام عن بطاقة":"Card inquiry","مدير النظام":"System administrator","التنبيهات":"Notifications","التنقل":"Navigation","بطاقات محجوزة أكثر من 30 يوم":"Cards held over 30 days","اكتب رقم بطاقة نول":"Enter the Nol card no.","لا توجد مخالفات على هذه البطاقة":"No violations on this card","اكتب 3 أرقام على الأقل":"Type at least 3 digits","نسخة احتياطية":"Backup","استيراد":"Import","تم استيراد ":"Imported ","الملف ليس نسخة احتياطية صالحة":"This file isn't a valid backup"};
 let cur="ar";const L=s=>cur==="en"&&EN[s]!=null?EN[s]:s;
 const MAR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],MEN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -195,6 +200,11 @@ function Main({lang,setLang,init,snapRef}){
   const[open,setOpen]=useState(false);const[editId,setEditId]=useState(null);const[files,setFiles]=useState([]);const[busy,setBusy]=useState(false);const[cp,setCp]=useState(null);
   const[hasAssets,setHasAssets]=useState(true);const[local,setLocal]=useState(false);const[form]=Form.useForm();const store=useRef({db:null,assets:null}).current;const restored=useRef(false);const impRef=useRef(null);
   const status=(k,x)=>setStat([k,x||""]);
+  const[navOn,setNavOn]=useState("dash");const[look,setLook]=useState(false);const[lq,setLq]=useState("");
+  const goTo=id=>{const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});setNavOn(id)};
+  function nav(k){if(k==="new"){setNavOn("new");openForm(null)}else if(k==="look"){setNavOn("look");setLq("");setLook(true)}else goTo(k)}
+  const rsp=ls.get("nol_resp"),userName=(rsp&&rsp.name)||L("مدير النظام");
+  const dig=s=>String(s||"").replace(/\D/g,""),lqd=dig(lq),lookRes=lqd.length<3?null:recs.filter(r=>dig(r.nolNo).includes(lqd));
 
   useEffect(()=>{let un;(async()=>{
     try{store.db=window.claude?await window.claude.use("db"):null}catch(e){store.db=null}
@@ -218,7 +228,7 @@ function Main({lang,setLang,init,snapRef}){
     form.resetFields();form.setFieldsValue(toForm({...base,idType:base.idType||"Emirates ID",userIdType:base.userIdType||"Emirates ID",rName:resp.name||"",rId:resp.id||"",...(draft||{})}));
     setFiles((r?.docs||[]).map(d=>({uid:"o-"+d.id,name:d.name||"PDF",status:"done",url:docUrl(d.id),thumbUrl:/^image/.test(d.type||"")?docUrl(d.id):undefined,doc:d})));
     setEditId(id||null);setOpen(true)}
-  function closeForm(){setOpen(false);setEditId(null)}
+  function closeForm(){setOpen(false);setEditId(null);setNavOn(n=>n==="new"?"dash":n)}
   useEffect(()=>{if(ready&&!restored.current){restored.current=true;if(init.open)openForm(init.editId,init.values)}},[ready]);
 
   async function save(r){const i=recs.findIndex(x=>x.id===r.id),next=recs.slice();if(i>=0)next[i]=r;else next.push(r);setRecs(next);status("جارٍ الحفظ…");
@@ -290,22 +300,27 @@ function Main({lang,setLang,init,snapRef}){
   const card={styles:{body:{padding:16}}};
 
   return html`
-  <header class="band"><div class="util"><div class="uin"><span>${longDate(td)}</span>
-    <span class="uact">
-    <${Segmented} size="small" value=${lang} onChange=${setLang} options=${[{label:html`<span title="عربي" aria-label="عربي">ع</span>`,value:"ar"},{label:html`<span title="English" aria-label="English">E</span>`,value:"en"}]}/></span></div></div>
-  <div class="in">
-    <div class="lng"><${Button} size="small" className="new" icon=${Ico("PlusOutlined")} onClick=${()=>openForm(null)}>${L("مخالفة جديدة")}<//></div>
-    <div class="main"><div><h1>${L("سجل مخالفات بطاقات نول")}</h1><p class="sub">${L(stat[0])}${stat[1]}</p></div>
-    <${Space} wrap size=${8}>
-      <${Button} ghost size="middle" icon=${Ico("CopyOutlined")} onClick=${copyWa}>${L("نسخ نص واتساب")}<//>
-      <${Button} ghost size="middle" icon=${Ico("FileExcelOutlined")} onClick=${exportX}>${L("تحميل Excel")}<//>
-      ${local?html`<${Button} ghost size="middle" icon=${Ico("CloudDownloadOutlined")} onClick=${backup}>${L("نسخة احتياطية")}<//>
-        <${Button} ghost size="middle" icon=${Ico("CloudUploadOutlined")} onClick=${()=>impRef.current&&impRef.current.click()}>${L("استيراد")}<//>
-        <input type="file" accept=".json,application/json" hidden ref=${impRef} onChange=${e=>{const f=e.target.files[0];e.target.value="";if(f)restore(f)}}/>`:null}
-    <//></div>
-  </div></header>
+  <header class="top">
+    <div class="hdr"><div class="hin">
+      <span class="logo" aria-hidden="true">${Ico("CreditCardOutlined")}</span>
+      <div class="ttl"><h1>${L("منظومة مخالفات بطاقات نول")}</h1><span class="en">NOL CARD VIOLATIONS MANAGEMENT SYSTEM</span></div>
+      <span class="sp"></span>
+      <div class="hact">
+        <${Segmented} size="small" className="lsw" value=${lang} onChange=${setLang} options=${[{label:html`<span title="عربي" aria-label="عربي">ع</span>`,value:"ar"},{label:html`<span title="English" aria-label="English">E</span>`,value:"en"}]}/>
+        <${Badge} count=${old.length} size="small" offset=${[-4,4]}>
+          <button type="button" class="bell" title=${L("بطاقات محجوزة أكثر من 30 يوم")} aria-label=${L("التنبيهات")} onClick=${()=>{setSt("old");goTo("recs")}}>${Ico("BellOutlined")}</button>
+        <//>
+        <span class="user"><span class="av">${userName.charAt(0)}</span><span class="un">${userName}</span></span>
+      </div>
+    </div></div>
+    <nav class="nav" aria-label=${L("التنقل")}><div class="nin">
+      ${[["dash","DashboardOutlined","لوحة التحكم"],["new","PlusCircleOutlined","تسجيل مخالفة"],["recs","UnorderedListOutlined","سجل المخالفات"],["look","SearchOutlined","الاستعلام عن بطاقة"]].map(([k,ic,t])=>html`
+        <button type="button" key=${k} class=${navOn===k?"on":""} aria-current=${navOn===k?"page":undefined} onClick=${()=>nav(k)}>${Ico(ic)}<span>${L(t)}</span></button>`)}
+      <span class="sp"></span><span class="stat">${longDate(td)} · ${L(stat[0])}${stat[1]}</span>
+    </div></nav>
+  </header>
   <main>
-    <${Row} gutter=${[12,12]}>${K.map(k=>{const on=k[0]&&st===k[0],red=k[0]==="held";
+    <${Row} id="dash" gutter=${[12,12]}>${K.map(k=>{const on=k[0]&&st===k[0],red=k[0]==="held";
       return html`<${Col} xs=${12} sm=${8} lg=${4} key=${k[1]}><${Card} ...${card} hoverable=${!!k[0]} className=${"kpi"+(on?" sel":"")} style=${red?{background:"#2563eb",borderColor:"#2563eb"}:null}
         onClick=${()=>{if(k[0])setSt(st===k[0]?"":k[0])}}>
         <${Statistic} title=${html`<span style=${red?{color:"#fff"}:null}>${L(k[1])}</span>`} value=${k[2]} valueStyle=${{fontWeight:800,fontSize:32,color:red?"#fff":KC[k[0]]}}/>
@@ -327,7 +342,7 @@ function Main({lang,setLang,init,snapRef}){
       <//><//>
     <//>
 
-    <${Card} ...${{styles:{body:{padding:0}}}}>
+    <section id="recs"><${Card} ...${{styles:{body:{padding:0}}}}>
       <${Flex} wrap gap=${8} align="center" style=${{padding:14,borderBottom:"1px solid "+token.colorBorderSecondary}}>
         <${Input.Search} id="q" allowClear size="large" value=${q} onChange=${e=>setQ(e.target.value)} placeholder=${L("بحث بالاسم أو الرقم الوظيفي أو رقم البطاقة أو الهوية أو الموقع…")} style=${{flex:"1 1 260px"}}/>
         <${Segmented} size="large" value=${st} onChange=${setSt} options=${[["","الكل"],["held","محجوزة"],["old","محجوزة +30 يوم"],["done","مستلمة"]].map(([v,l])=>({value:v,label:L(l)}))}/>
@@ -336,12 +351,19 @@ function Main({lang,setLang,init,snapRef}){
           onChange=${v=>setRange(v&&(v[0]||v[1])?[v[0]?v[0].format("YYYY-MM-DD"):"",v[1]?v[1].format("YYYY-MM-DD"):""]:null)}/>
         <${Select} size="large" value=${sort} onChange=${setSort} style=${{minWidth:170}} options=${[["new","الأحدث أولاً"],["old","الأقدم أولاً"],["loc","حسب موقع البطاقة"],["long","الأطول حجزاً"]].map(([v,l])=>({value:v,label:L(l)}))}/>
       <//>
-      <div style=${{padding:"8px 14px",fontSize:13,color:token.colorTextSecondary}}>${list.length===recs.length?recs.length+" "+L("مخالفة"):list.length+" "+L("من أصل")+" "+recs.length+" "+L("مخالفة")}</div>
+      <${Flex} wrap gap=${8} align="center" style=${{padding:"10px 14px"}}>
+        <span style=${{fontSize:13,color:token.colorTextSecondary,flex:"1 1 auto"}}>${list.length===recs.length?recs.length+" "+L("مخالفة"):list.length+" "+L("من أصل")+" "+recs.length+" "+L("مخالفة")}</span>
+        <${Button} icon=${Ico("CopyOutlined")} onClick=${copyWa}>${L("نسخ نص واتساب")}<//>
+        <${Button} icon=${Ico("FileExcelOutlined")} onClick=${exportX}>${L("تحميل Excel")}<//>
+        ${local?html`<${Button} icon=${Ico("CloudDownloadOutlined")} onClick=${backup}>${L("نسخة احتياطية")}<//>
+          <${Button} icon=${Ico("CloudUploadOutlined")} onClick=${()=>impRef.current&&impRef.current.click()}>${L("استيراد")}<//>
+          <input type="file" accept=".json,application/json" hidden ref=${impRef} onChange=${e=>{const f=e.target.files[0];e.target.value="";if(f)restore(f)}}/>`:null}
+      <//>
       <${Table} id="tbl" rowKey="id" columns=${cols} dataSource=${list} loading=${!ready} size="small" scroll=${{x:"max-content"}}
         pagination=${{pageSize:25,hideOnSinglePage:true,showSizeChanger:false}}
         locale=${{emptyText:recs.length?L("لا توجد نتائج مطابقة"):L("لا توجد مخالفات مسجلة بعد — اضغط «مخالفة جديدة»")}}
         onRow=${r=>({onClick:()=>openForm(r.id),onKeyDown:e=>{if(e.key==="Enter")openForm(r.id)},tabIndex:0})}/>
-    <//>
+    <//></section>
   </main>
 
   <${Drawer} open=${open} onClose=${closeForm} width=${dw} forceRender placement=${lang==="en"?"right":"left"}
@@ -406,6 +428,12 @@ function Main({lang,setLang,init,snapRef}){
     <//>
   <//>
 
+  <${Modal} open=${look} title=${L("الاستعلام عن بطاقة")} onCancel=${()=>{setLook(false);setNavOn("dash")}} footer=${null} destroyOnClose>
+    <${Input} autoFocus allowClear size="large" inputMode="numeric" prefix=${Ico("SearchOutlined")} value=${lq} onChange=${e=>setLq(e.target.value)} placeholder=${L("اكتب رقم بطاقة نول")} style=${{direction:"ltr"}}/>
+    <div style=${{marginTop:14}}>${lookRes==null?html`<${Typography.Text} type="secondary">${L("اكتب 3 أرقام على الأقل")}<//>`:!lookRes.length?html`<${Alert} type="success" showIcon message=${L("لا توجد مخالفات على هذه البطاقة")}/>`:
+      html`<${List} size="small" dataSource=${lookRes} renderItem=${r=>html`<${List.Item} style=${{cursor:"pointer"}} onClick=${()=>{setLook(false);openForm(r.id)}} extra=${html`<${StatusCell} r=${r}/>`}>
+        <${List.Item.Meta} title=${html`<span class="ltr num">${r.nolNo}</span> · ${r.empName||"—"}`} description=${html`<span class="ltr">${fmt(r.violDate)}</span> · ${L("الموقع")} ${r.loc||"—"}`}/><//>`}/>`}</div>
+  <//>
   <${Modal} open=${!!cp} title=${L("انسخ النص من المربع")} onCancel=${()=>setCp(null)} footer=${html`<${Button} onClick=${()=>setCp(null)}>${L("إغلاق")}<//>`}>
     <${Input.TextArea} value=${cp||""} readOnly autoSize=${{minRows:8,maxRows:16}} style=${{direction:"ltr"}} onFocus=${e=>e.target.select()}/>
   <//>`}
