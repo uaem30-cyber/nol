@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سجل مخالفات بطاقات نول</title>
-<meta name="claude:search" content="A dashboard for Nol card violations built with Ant Design: a light sky-blue header with a round logo, bell and user chip above a sticky navigation bar (dashboard, register violation, violations register, card inquiry), statistic cards for held and received cards, a monthly bar chart, an ageing chart for held cards and a list of repeat employees, above a searchable, paginated table. Each case holds a file location code such as A1, employee, card number and type, owner and user with their IDs, violation and received dates, remarks and attached violation papers; a drawer form adds and edits cases. It switches between Arabic and English, copies WhatsApp text and downloads Excel. Also called a Nol card log or fare card confiscation tracker.">
+<meta name="claude:search" content="A dashboard for Nol card violations built with Ant Design: a sign-in screen (employee no. and password, first account becomes administrator who adds users), then a light sky-blue header with a round logo, bell and the signed-in user's menu above a sticky navigation bar (dashboard, register violation, violations register, card inquiry), statistic cards for held and received cards, a monthly bar chart, an ageing chart for held cards and a list of repeat employees, above a searchable, paginated table. Each case holds a file location code such as A1, employee, card number and type, owner and user with their IDs, violation and received dates, remarks and attached violation papers; a drawer form adds and edits cases. It switches between Arabic and English, copies WhatsApp text and downloads Excel. Also called a Nol card log or fare card confiscation tracker.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f6fb,#0e1116);--ink:light-dark(#14171c,#e9ecf1)}
@@ -22,8 +22,14 @@ html{scroll-padding-top:64px}
 .hact{display:flex;align-items:center;gap:12px}
 .bell{width:40px;height:40px;border-radius:50%;border:0;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:17px;cursor:pointer}
 .bell:hover{filter:brightness(1.25)}
-.user{display:flex;align-items:center;gap:8px;background:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.08));border-radius:999px;padding:4px 4px 4px 14px;font-weight:600;font-size:14px;color:var(--hink);white-space:nowrap}
+.user{border:0;font:inherit;cursor:pointer;display:flex;align-items:center;gap:8px;background:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.08));border-radius:999px;padding:4px 4px 4px 14px;font-weight:600;font-size:14px;color:var(--hink);white-space:nowrap}
 :root[dir=ltr] .user{padding:4px 14px 4px 4px}
+.user .anticon{font-size:10px;opacity:.6;margin-inline-end:4px}
+.user:hover{filter:brightness(.97)}
+.av2{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+.login{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 2px,transparent 2px 16px),linear-gradient(160deg,var(--hd1),var(--hd2) 60%,var(--bg))}
+.lbox{width:min(420px,100%);display:grid;gap:18px;justify-items:center}
+.lhd{display:flex;align-items:center;gap:14px;color:var(--hink)}
 .user .av{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
 .lsw.ant-segmented{background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.08))!important;padding:2px!important}
 .lsw .ant-segmented-item-label{font-size:11.5px;min-height:22px;line-height:22px;padding:0 9px;font-weight:700}
@@ -93,7 +99,7 @@ const fatal=failed.filter(g=>g!=="XLSX");
 if(fatal.length){document.getElementById("root").innerHTML='<p class="boot">تعذّر تحميل المكتبات: '+fatal.join(", ")+' — يرجى تحديث الصفحة.<br>Couldn\'t load: '+fatal.join(", ")+' — please reload.</p>'}else{
 const {createElement,useState,useEffect,useMemo,useRef}=React;
 const html=htm.bind(createElement);
-const {ConfigProvider,theme,App,Button,Card,Statistic,Row,Col,Table,Tag,Input,Segmented,DatePicker,Select,Drawer,Form,Space,Popconfirm,Upload,Modal,List,AutoComplete,Flex,Typography,Alert,Progress,Badge}=antd;
+const {ConfigProvider,theme,App,Button,Card,Statistic,Row,Col,Table,Tag,Input,Segmented,DatePicker,Select,Drawer,Form,Space,Popconfirm,Upload,Modal,List,AutoComplete,Flex,Typography,Alert,Progress,Badge,Dropdown}=antd;
 const IC=window.icons||{};const Ico=n=>IC[n]?html`<${IC[n]}/>`:null;
 const LOCALES={ar:antd.locales&&antd.locales.ar_EG,en:antd.locales&&antd.locales.en_US};
 const FONT='"Figtree","IBM Plex Sans Arabic",system-ui,sans-serif';
@@ -117,7 +123,7 @@ const EN={"سجل مخالفات بطاقات نول":"Nol Card Violations Regis
 "تاريخ الاستلام قبل تاريخ المخالفة!":"The received date is before the violation date!","تعذّر التحميل":"Couldn't load","تعذّر تحميل مكتبة Excel":"Couldn't load the Excel library","تعذّر حفظ الملف":"Couldn't save the file","تعذّر رفع الأوراق، يرجى المحاولة مرة أخرى":"Couldn't upload the papers, please try again",
 "تم الحذف":"Deleted","تم النسخ — يمكنك لصقه في واتساب":"Copied — paste it in WhatsApp","تم تسجيل الاستلام":"Marked as received","تم حفظ التعديل":"Changes saved","تم حفظ الملف":"File saved","تمت إضافة ":"Added ","جارٍ الحفظ…":"Saving…","جارٍ رفع الأوراق…":"Uploading papers…",
 "رفع الأوراق متاح لمالك السجل فقط.":"Only the register owner can upload papers.",
-"لا توجد مخالفات مسجلة بعد — اضغط «مخالفة جديدة»":"No violations yet — press “New violation”","لا توجد نتائج مطابقة":"No matching results","لم يُحذف — ":"Not deleted — ","لم يُحفظ — ":"Not saved — ","لا توجد بيانات":"No data","محفوظ على هذا الجهاز":"Saved on this device","محفوظ ✓":"Saved ✓","نوع الملف غير مدعوم":"File type not supported","منظومة مخالفات بطاقات نول":"Nol Card Violations Management System","لوحة التحكم":"Dashboard","تسجيل مخالفة":"Register violation","سجل المخالفات":"Violations register","الاستعلام عن بطاقة":"Card inquiry","مدير النظام":"System administrator","التنبيهات":"Notifications","التنقل":"Navigation","بطاقات محجوزة أكثر من 30 يوم":"Cards held over 30 days","اكتب رقم بطاقة نول":"Enter the Nol card no.","لا توجد مخالفات على هذه البطاقة":"No violations on this card","اكتب 3 أرقام على الأقل":"Type at least 3 digits","نسخة احتياطية":"Backup","استيراد":"Import","تم استيراد ":"Imported ","الملف ليس نسخة احتياطية صالحة":"This file isn't a valid backup"};
+"لا توجد مخالفات مسجلة بعد — اضغط «مخالفة جديدة»":"No violations yet — press “New violation”","لا توجد نتائج مطابقة":"No matching results","لم يُحذف — ":"Not deleted — ","لم يُحفظ — ":"Not saved — ","لا توجد بيانات":"No data","محفوظ على هذا الجهاز":"Saved on this device","محفوظ ✓":"Saved ✓","نوع الملف غير مدعوم":"File type not supported","منظومة مخالفات بطاقات نول":"Nol Card Violations Management System","لوحة التحكم":"Dashboard","تسجيل الدخول":"Sign in","دخول":"Sign in","تسجيل الخروج":"Sign out","كلمة المرور":"Password","تأكيد كلمة المرور":"Confirm password","يرجى إدخال كلمة المرور":"Please enter the password","يرجى تأكيد كلمة المرور":"Please confirm the password","كلمتا المرور غير متطابقتين":"Passwords do not match","4 أحرف على الأقل":"At least 4 characters","الاسم":"Name","يرجى إدخال الاسم":"Please enter the name","إنشاء حساب مدير النظام":"Create the administrator account","إنشاء الحساب والدخول":"Create account and sign in","هذا أول دخول على هذا الجهاز. الحساب الذي تنشئه الآن يكون مدير النظام، ويستطيع إضافة المستخدمين.":"This is the first sign-in on this device. The account you create now is the administrator and can add users.","الرقم الوظيفي أو كلمة المرور غير صحيحة":"Incorrect employee no. or password","ليس لديك حساب؟ اطلب من مدير النظام إضافتك.":"No account? Ask the administrator to add you.","إدارة المستخدمين":"Manage users","إضافة مستخدم":"Add user","إضافة":"Add","مستخدم":"User","الصلاحية":"Role","أنت":"You","حذف هذا المستخدم؟":"Delete this user?","هذا الرقم الوظيفي مسجّل مسبقاً":"This employee no. is already registered","تمت إضافة المستخدم":"User added","تغيير كلمة المرور":"Change password","كلمة المرور الجديدة لـ ":"New password for ","تم تغيير كلمة المرور":"Password changed","تسجيل مخالفة":"Register violation","سجل المخالفات":"Violations register","الاستعلام عن بطاقة":"Card inquiry","مدير النظام":"System administrator","التنبيهات":"Notifications","التنقل":"Navigation","بطاقات محجوزة أكثر من 30 يوم":"Cards held over 30 days","اكتب رقم بطاقة نول":"Enter the Nol card no.","لا توجد مخالفات على هذه البطاقة":"No violations on this card","اكتب 3 أرقام على الأقل":"Type at least 3 digits","نسخة احتياطية":"Backup","استيراد":"Import","تم استيراد ":"Imported ","الملف ليس نسخة احتياطية صالحة":"This file isn't a valid backup"};
 let cur="ar";const L=s=>cur==="en"&&EN[s]!=null?EN[s]:s;
 const MAR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],MEN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -193,7 +199,8 @@ function useDark(){const get=()=>{const t=document.documentElement.dataset.theme
   const[d,setD]=useState(get);useEffect(()=>{const mq=matchMedia("(prefers-color-scheme: dark)"),f=()=>setD(get());mq.addEventListener("change",f);
     const mo=new MutationObserver(f);mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});return()=>{mq.removeEventListener("change",f);mo.disconnect()}},[]);return d}
 
-function Main({lang,setLang,init,snapRef}){
+function Main({me,onOut,lang,setLang,init,snapRef}){
+  const[usersOpen,setUsersOpen]=useState(false);
   const {message}=App.useApp();const {token}=theme.useToken();
   const[recs,setRecs]=useState([]);const[ready,setReady]=useState(false);const[stat,setStat]=useState(["جارٍ التحميل…",""]);
   const[q,setQ]=useState(init.q||"");const[st,setSt]=useState(init.st||"");const[range,setRange]=useState(init.range||null);const[sort,setSort]=useState(init.sort||"new");
@@ -203,7 +210,7 @@ function Main({lang,setLang,init,snapRef}){
   const[navOn,setNavOn]=useState("dash");const[look,setLook]=useState(false);const[lq,setLq]=useState("");
   const goTo=id=>{const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});setNavOn(id)};
   function nav(k){if(k==="new"){setNavOn("new");openForm(null)}else if(k==="look"){setNavOn("look");setLq("");setLook(true)}else goTo(k)}
-  const rsp=ls.get("nol_resp"),userName=(rsp&&rsp.name)||L("مدير النظام");
+  const userName=me.name;
   const dig=s=>String(s||"").replace(/\D/g,""),lqd=dig(lq),lookRes=lqd.length<3?null:recs.filter(r=>dig(r.nolNo).includes(lqd));
 
   useEffect(()=>{let un;(async()=>{
@@ -223,7 +230,7 @@ function Main({lang,setLang,init,snapRef}){
 
   snapRef.current=()=>({lang,q,st,range,sort,open,editId,values:open?fromForm(form.getFieldsValue(true)):null});
 
-  function openForm(id,draft){const r=id?recs.find(x=>x.id===id):null;if(id&&!r)return;const resp=ls.get("nol_resp")||{};
+  function openForm(id,draft){const r=id?recs.find(x=>x.id===id):null;if(id&&!r)return;const resp={name:me.name,id:me.no};
     const base=r?{...r}:{idType:"Emirates ID",violDate:today(),loc:nextLoc(recs)};
     form.resetFields();form.setFieldsValue(toForm({...base,idType:base.idType||"Emirates ID",userIdType:base.userIdType||"Emirates ID",rName:resp.name||"",rId:resp.id||"",...(draft||{})}));
     setFiles((r?.docs||[]).map(d=>({uid:"o-"+d.id,name:d.name||"PDF",status:"done",url:docUrl(d.id),thumbUrl:/^image/.test(d.type||"")?docUrl(d.id):undefined,doc:d})));
@@ -254,7 +261,7 @@ function Main({lang,setLang,init,snapRef}){
     const by={name:form.getFieldValue("rName").trim(),id:form.getFieldValue("rId").trim()};ls.set("nol_resp",by);
     await save({...r,recvDate:today(),by});form.setFieldValue("recvDate",dayjs());message.success(L("تم تسجيل الاستلام"))}
 
-  async function copyWa(){if(!list.length){message.info(L("لا توجد بيانات"));return}const t=waText(list,ls.get("nol_resp"));
+  async function copyWa(){if(!list.length){message.info(L("لا توجد بيانات"));return}const t=waText(list,{name:me.name,id:me.no});
     try{await navigator.clipboard.writeText(t);message.success(L("تم النسخ — يمكنك لصقه في واتساب"))}catch(e){setCp(t)}}
   async function backup(){if(!recs.length){message.info(L("لا توجد بيانات"));return}const docs={};
     for(const r of recs)for(const d of r.docs||[]){if(docs[d.id])continue;try{const b=await localAssets.get(d.id);if(b)docs[d.id]=await toDataUrl(b)}catch(e){}}
@@ -310,7 +317,12 @@ function Main({lang,setLang,init,snapRef}){
         <${Badge} count=${old.length} size="small" offset=${[-4,4]}>
           <button type="button" class="bell" title=${L("بطاقات محجوزة أكثر من 30 يوم")} aria-label=${L("التنبيهات")} onClick=${()=>{setSt("old");goTo("recs")}}>${Ico("BellOutlined")}</button>
         <//>
-        <span class="user"><span class="av">${userName.charAt(0)}</span><span class="un">${userName}</span></span>
+        <${Dropdown} trigger=${["click"]} placement=${lang==="en"?"bottomRight":"bottomLeft"} menu=${{onClick:({key})=>{if(key==="out")onOut();else if(key==="users")setUsersOpen(true)},items:[
+            {key:"me",disabled:true,label:html`<div style=${{lineHeight:1.4}}><b>${me.name}</b><br/><small class="ltr">${me.no}</small> · <small>${me.admin?L("مدير النظام"):L("مستخدم")}</small></div>`},{type:"divider"},
+            ...(me.admin?[{key:"users",icon:Ico("TeamOutlined"),label:L("إدارة المستخدمين")}]:[]),
+            {key:"out",icon:Ico("LogoutOutlined"),danger:true,label:L("تسجيل الخروج")}]}}>
+          <button type="button" className="user" aria-label=${userName}><span class="av">${userName.charAt(0)}</span><span class="un">${userName}</span>${Ico("DownOutlined")}</button>
+        <//>
       </div>
     </div></div>
     <nav class="nav" aria-label=${L("التنقل")}><div class="nin">
@@ -379,8 +391,8 @@ function Main({lang,setLang,init,snapRef}){
         if("empNo" in ch){const r=recs.find(x=>x.empNo===String(ch.empNo).trim());if(r&&!form.getFieldValue("empName"))form.setFieldValue("empName",r.empName||"")}
         if("empName" in ch){const v=String(ch.empName||"").trim().toLowerCase(),r=recs.find(x=>(x.empName||"").toLowerCase()===v);if(r&&!form.getFieldValue("empNo"))form.setFieldValue("empNo",r.empNo||"")}}}>
       <${Card} size="small" title=${L("مدخل البيانات")} style=${{marginBottom:14,background:token.colorWarningBg,borderColor:token.colorWarningBorder}}>
-        <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="rName" label=${L("اسم المسؤول")} rules=${rules("يرجى إدخال اسم المسؤول")}><${Input} id="rName"/><//><//>
-          <${Col} span=${12}><${Form.Item} name="rId" label=${L("الرقم الوظيفي")} rules=${rules("يرجى إدخال الرقم الوظيفي")}><${Input} id="rId" dir="ltr" inputMode="numeric"/><//><//><//>
+        <${Row} gutter=${10}><${Col} span=${12}><${Form.Item} name="rName" label=${L("اسم المسؤول")} rules=${rules("يرجى إدخال اسم المسؤول")}><${Input} id="rName" readOnly variant="filled"/><//><//>
+          <${Col} span=${12}><${Form.Item} name="rId" label=${L("الرقم الوظيفي")} rules=${rules("يرجى إدخال الرقم الوظيفي")}><${Input} id="rId" dir="ltr" inputMode="numeric" readOnly variant="filled"/><//><//><//>
       <//>
       <${Card} size="small" title=${L("موقع البطاقة في الملف")} style=${{marginBottom:14}}>
         <${Form.Item} name="loc" extra=${L("يُعبّأ تلقائياً بالرقم التالي، ويمكن تعديله (مثلاً B1 لملف جديد).")} style=${{marginBottom:0}}
@@ -428,6 +440,7 @@ function Main({lang,setLang,init,snapRef}){
     <//>
   <//>
 
+  ${me.admin?html`<${Users} open=${usersOpen} onClose=${()=>setUsersOpen(false)} me=${me}/>`:null}
   <${Modal} open=${look} title=${L("الاستعلام عن بطاقة")} onCancel=${()=>{setLook(false);setNavOn("dash")}} footer=${null} destroyOnClose>
     <${Input} autoFocus allowClear size="large" inputMode="numeric" prefix=${Ico("SearchOutlined")} value=${lq} onChange=${e=>setLq(e.target.value)} placeholder=${L("اكتب رقم بطاقة نول")} style=${{direction:"ltr"}}/>
     <div style=${{marginTop:14}}>${lookRes==null?html`<${Typography.Text} type="secondary">${L("اكتب 3 أرقام على الأقل")}<//>`:!lookRes.length?html`<${Alert} type="success" showIcon message=${L("لا توجد مخالفات على هذه البطاقة")}/>`:
@@ -438,15 +451,75 @@ function Main({lang,setLang,init,snapRef}){
     <${Input.TextArea} value=${cp||""} readOnly autoSize=${{minRows:8,maxRows:16}} style=${{direction:"ltr"}} onFocus=${e=>e.target.select()}/>
   <//>`}
 
+const getUsers=()=>ls.get("nol_users")||[];
+async function pwHash(no,pw){const s="nol|"+String(no).trim()+"|"+pw;
+  try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+  catch(e){let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return "d"+h.toString(16)}}
+
+function Login({lang,setLang,onIn}){
+  const {message}=App.useApp();const[form]=Form.useForm();const[busy,setBusy]=useState(false);
+  const first=!getUsers().length;
+  async function go(v){setBusy(true);const no=String(v.no).trim(),h=await pwHash(no,v.pw);setBusy(false);
+    if(first){const u={name:String(v.name).trim(),no,h,admin:true};ls.set("nol_users",[u]);onIn(u);return}
+    const u=getUsers().find(x=>x.no===no&&x.h===h);if(!u){message.error(L("الرقم الوظيفي أو كلمة المرور غير صحيحة"));return}onIn(u)}
+  return html`<div class="login">
+    <div class="lbox">
+      <div class="lhd"><span class="logo" aria-hidden="true">${Ico("CreditCardOutlined")}</span>
+        <div class="ttl"><h1>${L("منظومة مخالفات بطاقات نول")}</h1><span class="en">NOL CARD VIOLATIONS MANAGEMENT SYSTEM</span></div></div>
+      <${Card} style=${{width:"100%"}}>
+        <${Flex} justify="space-between" align="center" style=${{marginBottom:12}}>
+          <${Typography.Title} level=${4} style=${{margin:0}}>${first?L("إنشاء حساب مدير النظام"):L("تسجيل الدخول")}<//>
+          <${Segmented} size="small" className="lsw" value=${lang} onChange=${setLang} options=${[{label:"ع",value:"ar"},{label:"E",value:"en"}]}/>
+        <//>
+        ${first?html`<${Alert} type="info" showIcon style=${{marginBottom:14}} message=${L("هذا أول دخول على هذا الجهاز. الحساب الذي تنشئه الآن يكون مدير النظام، ويستطيع إضافة المستخدمين.")}/>`:null}
+        <${Form} form=${form} layout="vertical" requiredMark=${false} onFinish=${go}>
+          ${first?html`<${Form.Item} name="name" label=${L("الاسم")} rules=${[{required:true,whitespace:true,message:L("يرجى إدخال الاسم")}]}><${Input} size="large" autoComplete="name"/><//>`:null}
+          <${Form.Item} name="no" label=${L("الرقم الوظيفي")} rules=${[{required:true,whitespace:true,message:L("يرجى إدخال الرقم الوظيفي")}]}><${Input} size="large" dir="ltr" inputMode="numeric" autoComplete="username" prefix=${Ico("UserOutlined")}/><//>
+          <${Form.Item} name="pw" label=${L("كلمة المرور")} rules=${[{required:true,message:L("يرجى إدخال كلمة المرور")},...(first?[{min:4,message:L("4 أحرف على الأقل")}]:[])]}><${Input.Password} size="large" dir="ltr" autoComplete=${first?"new-password":"current-password"} prefix=${Ico("LockOutlined")}/><//>
+          ${first?html`<${Form.Item} name="pw2" label=${L("تأكيد كلمة المرور")} dependencies=${["pw"]} rules=${[{required:true,message:L("يرجى تأكيد كلمة المرور")},({getFieldValue})=>({validator:(_,v)=>!v||v===getFieldValue("pw")?Promise.resolve():Promise.reject(new Error(L("كلمتا المرور غير متطابقتين")))})]}><${Input.Password} size="large" dir="ltr" autoComplete="new-password" prefix=${Ico("LockOutlined")}/><//>`:null}
+          <${Button} type="primary" htmlType="submit" size="large" block loading=${busy}>${first?L("إنشاء الحساب والدخول"):L("دخول")}<//>
+        <//>
+        ${first?null:html`<${Typography.Paragraph} type="secondary" style=${{margin:"14px 0 0",fontSize:13}}>${L("ليس لديك حساب؟ اطلب من مدير النظام إضافتك.")}<//>`}
+      <//>
+    </div></div>`}
+
+function Users({open,onClose,me}){
+  const {message}=App.useApp();const[form]=Form.useForm();const[us,setUs]=useState(getUsers);
+  useEffect(()=>{if(open){setUs(getUsers());form.resetFields()}},[open]);
+  const put=n=>{ls.set("nol_users",n);setUs(n)};
+  async function add(v){const no=String(v.no).trim();if(us.some(u=>u.no===no)){message.error(L("هذا الرقم الوظيفي مسجّل مسبقاً"));return}
+    put([...us,{name:String(v.name).trim(),no,h:await pwHash(no,v.pw),admin:v.role==="admin"}]);form.resetFields();message.success(L("تمت إضافة المستخدم"))}
+  async function reset(u){const pw=prompt(L("كلمة المرور الجديدة لـ ")+u.name);if(!pw)return;if(pw.length<4){message.error(L("4 أحرف على الأقل"));return}
+    const h=await pwHash(u.no,pw);put(getUsers().map(x=>x.no===u.no?{...x,h}:x));message.success(L("تم تغيير كلمة المرور"))}
+  return html`<${Modal} open=${open} onCancel=${onClose} footer=${null} title=${L("إدارة المستخدمين")} width=${560}>
+    <${List} size="small" dataSource=${us} rowKey="no" renderItem=${u=>html`<${List.Item} actions=${[
+        html`<${Button} size="small" type="link" onClick=${()=>reset(u)}>${L("تغيير كلمة المرور")}<//>`,
+        u.no===me.no?html`<${Tag} bordered=${false}>${L("أنت")}<//>`:html`<${Popconfirm} title=${L("حذف هذا المستخدم؟")} okText=${L("حذف")} cancelText=${L("إلغاء")} onConfirm=${()=>put(us.filter(x=>x.no!==u.no))}><${Button} size="small" type="link" danger>${L("حذف")}<//><//>`]}>
+      <${List.Item.Meta} avatar=${html`<span class="av2">${u.name.charAt(0)}</span>`} title=${u.name} description=${html`<span class="ltr">${u.no}</span> · ${u.admin?L("مدير النظام"):L("مستخدم")}`}/><//>`}/>
+    <${Card} size="small" title=${L("إضافة مستخدم")} style=${{marginTop:12}}>
+      <${Form} form=${form} layout="vertical" requiredMark=${false} onFinish=${add} initialValues=${{role:"user"}}>
+        <${Row} gutter=${10}>
+          <${Col} xs=${24} sm=${12}><${Form.Item} name="name" label=${L("الاسم")} rules=${[{required:true,whitespace:true,message:L("يرجى إدخال الاسم")}]}><${Input}/><//><//>
+          <${Col} xs=${24} sm=${12}><${Form.Item} name="no" label=${L("الرقم الوظيفي")} rules=${[{required:true,whitespace:true,message:L("يرجى إدخال الرقم الوظيفي")}]}><${Input} dir="ltr" inputMode="numeric"/><//><//>
+          <${Col} xs=${24} sm=${12}><${Form.Item} name="pw" label=${L("كلمة المرور")} rules=${[{required:true,message:L("يرجى إدخال كلمة المرور")},{min:4,message:L("4 أحرف على الأقل")}]}><${Input.Password} dir="ltr" autoComplete="new-password"/><//><//>
+          <${Col} xs=${24} sm=${12}><${Form.Item} name="role" label=${L("الصلاحية")}><${Select} options=${[{value:"user",label:L("مستخدم")},{value:"admin",label:L("مدير النظام")}]}/><//><//>
+        <//>
+        <${Button} type="primary" htmlType="submit" icon=${Ico("UserAddOutlined")}>${L("إضافة")}<//>
+      <//>
+    <//>
+  <//>`}
+
 function Root({init}){
   let saved="ar";try{saved=localStorage.getItem("nol_lang")==="en"?"en":"ar"}catch(e){}
   const[lang,setLangS]=useState(init.lang||saved);cur=lang;const dark=useDark();const snapRef=useRef(null);
   const setLang=l=>{setLangS(l);try{localStorage.setItem("nol_lang",l)}catch(e){}};
+  const[me,setMe]=useState(()=>{const s=ls.get("nol_session");return s&&getUsers().find(u=>u.no===s.no)||null});
+  const signIn=u=>{ls.set("nol_session",{no:u.no});setMe(u)};const signOut=()=>{try{localStorage.removeItem("nol_session")}catch(e){}setMe(null)};
   useEffect(()=>{const r=document.documentElement;r.lang=lang;r.dir=lang==="en"?"ltr":"rtl";document.title=L("سجل مخالفات بطاقات نول")},[lang]);
   useEffect(()=>{window.claude?.hot?.snapshot?.(()=>snapRef.current?snapRef.current():{})},[]);
   return html`<${ConfigProvider} direction=${lang==="en"?"ltr":"rtl"} locale=${LOCALES[lang]}
     theme=${{algorithm:dark?theme.darkAlgorithm:theme.defaultAlgorithm,token:{colorPrimary:"#2563eb",colorLink:"#2563eb",fontFamily:FONT,borderRadius:10,fontSize:15,controlHeight:40}}}>
-    <${App}><${Main} lang=${lang} setLang=${setLang} init=${init} snapRef=${snapRef}/><//><//>`}
+    <${App}>${me?html`<${Main} key=${me.no} me=${me} onOut=${signOut} lang=${lang} setLang=${setLang} init=${init} snapRef=${snapRef}/>`:html`<${Login} lang=${lang} setLang=${setLang} onIn=${signIn}/>`}<//><//>`}
 
 const start=d=>ReactDOM.createRoot(document.getElementById("root")).render(html`<${Root} init=${d||{}}/>`);
 const hot=window.claude?.hot;hot?.ready?hot.ready(start):start(hot?.data??{});
