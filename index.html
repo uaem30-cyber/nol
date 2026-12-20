@@ -19,6 +19,7 @@ html{scroll-padding-top:64px}
 .ttl h1{margin:0;font-size:clamp(18px,2.2vw,24px);line-height:1.2;font-weight:800;color:var(--hink)}
 .ttl .en{display:block;margin-top:4px;font-size:11px;letter-spacing:2px;font-weight:700;opacity:.8}
 .sp{flex:1}
+.demo{background:#f59e0b;color:#1f1300;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .hact{display:flex;align-items:center;gap:12px}
 .bell{width:40px;height:40px;border-radius:50%;border:0;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:17px;cursor:pointer}
 .bell:hover{filter:brightness(1.25)}
@@ -123,10 +124,11 @@ const EN={"سجل مخالفات بطاقات نول":"Nol Card Violations Regis
 "تاريخ الاستلام قبل تاريخ المخالفة!":"The received date is before the violation date!","تعذّر التحميل":"Couldn't load","تعذّر تحميل مكتبة Excel":"Couldn't load the Excel library","تعذّر حفظ الملف":"Couldn't save the file","تعذّر رفع الأوراق، يرجى المحاولة مرة أخرى":"Couldn't upload the papers, please try again",
 "تم الحذف":"Deleted","تم النسخ — يمكنك لصقه في واتساب":"Copied — paste it in WhatsApp","تم تسجيل الاستلام":"Marked as received","تم حفظ التعديل":"Changes saved","تم حفظ الملف":"File saved","تمت إضافة ":"Added ","جارٍ الحفظ…":"Saving…","جارٍ رفع الأوراق…":"Uploading papers…",
 "رفع الأوراق متاح لمالك السجل فقط.":"Only the register owner can upload papers.",
-"لا توجد مخالفات مسجلة بعد — اضغط «مخالفة جديدة»":"No violations yet — press “New violation”","لا توجد نتائج مطابقة":"No matching results","لم يُحذف — ":"Not deleted — ","لم يُحفظ — ":"Not saved — ","لا توجد بيانات":"No data","محفوظ على هذا الجهاز":"Saved on this device","محفوظ ✓":"Saved ✓","نوع الملف غير مدعوم":"File type not supported","منظومة مخالفات بطاقات نول":"Nol Card Violations Management System","لوحة التحكم":"Dashboard","تسجيل الدخول":"Sign in","دخول":"Sign in","تسجيل الخروج":"Sign out","كلمة المرور":"Password","تأكيد كلمة المرور":"Confirm password","يرجى إدخال كلمة المرور":"Please enter the password","يرجى تأكيد كلمة المرور":"Please confirm the password","كلمتا المرور غير متطابقتين":"Passwords do not match","4 أحرف على الأقل":"At least 4 characters","الاسم":"Name","يرجى إدخال الاسم":"Please enter the name","إنشاء حساب مدير النظام":"Create the administrator account","إنشاء الحساب والدخول":"Create account and sign in","هذا أول دخول على هذا الجهاز. الحساب الذي تنشئه الآن يكون مدير النظام، ويستطيع إضافة المستخدمين.":"This is the first sign-in on this device. The account you create now is the administrator and can add users.","الرقم الوظيفي أو كلمة المرور غير صحيحة":"Incorrect employee no. or password","ليس لديك حساب؟ اطلب من مدير النظام إضافتك.":"No account? Ask the administrator to add you.","إدارة المستخدمين":"Manage users","إضافة مستخدم":"Add user","إضافة":"Add","مستخدم":"User","الصلاحية":"Role","أنت":"You","حذف هذا المستخدم؟":"Delete this user?","هذا الرقم الوظيفي مسجّل مسبقاً":"This employee no. is already registered","تمت إضافة المستخدم":"User added","تغيير كلمة المرور":"Change password","كلمة المرور الجديدة لـ ":"New password for ","تم تغيير كلمة المرور":"Password changed","تسجيل مخالفة":"Register violation","سجل المخالفات":"Violations register","الاستعلام عن بطاقة":"Card inquiry","مدير النظام":"System administrator","التنبيهات":"Notifications","التنقل":"Navigation","بطاقات محجوزة أكثر من 30 يوم":"Cards held over 30 days","اكتب رقم بطاقة نول":"Enter the Nol card no.","لا توجد مخالفات على هذه البطاقة":"No violations on this card","اكتب 3 أرقام على الأقل":"Type at least 3 digits","نسخة احتياطية":"Backup","استيراد":"Import","تم استيراد ":"Imported ","الملف ليس نسخة احتياطية صالحة":"This file isn't a valid backup"};
+"لا توجد مخالفات مسجلة بعد — اضغط «مخالفة جديدة»":"No violations yet — press “New violation”","لا توجد نتائج مطابقة":"No matching results","لم يُحذف — ":"Not deleted — ","لم يُحفظ — ":"Not saved — ","لا توجد بيانات":"No data","محفوظ على هذا الجهاز":"Saved on this device","محفوظ ✓":"Saved ✓","نوع الملف غير مدعوم":"File type not supported","منظومة مخالفات بطاقات نول":"Nol Card Violations Management System","لوحة التحكم":"Dashboard","تسجيل الدخول":"Sign in","نسخة تجريبية":"Demo version","البيانات هنا تجريبية وغير حقيقية. اختر حساباً للدخول المباشر:":"The data here is sample data. Pick an account to sign in directly:","دخول كمدير النظام":"Sign in as administrator","دخول كموظف":"Sign in as employee","أو أدخل الرقم الوظيفي 1000 أو 2000 وكلمة المرور 1234":"Or enter employee no. 1000 or 2000 and password 1234","إعادة البيانات التجريبية":"Reset demo data","دخول":"Sign in","تسجيل الخروج":"Sign out","كلمة المرور":"Password","تأكيد كلمة المرور":"Confirm password","يرجى إدخال كلمة المرور":"Please enter the password","يرجى تأكيد كلمة المرور":"Please confirm the password","كلمتا المرور غير متطابقتين":"Passwords do not match","4 أحرف على الأقل":"At least 4 characters","الاسم":"Name","يرجى إدخال الاسم":"Please enter the name","إنشاء حساب مدير النظام":"Create the administrator account","إنشاء الحساب والدخول":"Create account and sign in","هذا أول دخول على هذا الجهاز. الحساب الذي تنشئه الآن يكون مدير النظام، ويستطيع إضافة المستخدمين.":"This is the first sign-in on this device. The account you create now is the administrator and can add users.","الرقم الوظيفي أو كلمة المرور غير صحيحة":"Incorrect employee no. or password","ليس لديك حساب؟ اطلب من مدير النظام إضافتك.":"No account? Ask the administrator to add you.","إدارة المستخدمين":"Manage users","إضافة مستخدم":"Add user","إضافة":"Add","مستخدم":"User","الصلاحية":"Role","أنت":"You","حذف هذا المستخدم؟":"Delete this user?","هذا الرقم الوظيفي مسجّل مسبقاً":"This employee no. is already registered","تمت إضافة المستخدم":"User added","تغيير كلمة المرور":"Change password","كلمة المرور الجديدة لـ ":"New password for ","تم تغيير كلمة المرور":"Password changed","تسجيل مخالفة":"Register violation","سجل المخالفات":"Violations register","الاستعلام عن بطاقة":"Card inquiry","مدير النظام":"System administrator","التنبيهات":"Notifications","التنقل":"Navigation","بطاقات محجوزة أكثر من 30 يوم":"Cards held over 30 days","اكتب رقم بطاقة نول":"Enter the Nol card no.","لا توجد مخالفات على هذه البطاقة":"No violations on this card","اكتب 3 أرقام على الأقل":"Type at least 3 digits","نسخة احتياطية":"Backup","استيراد":"Import","تم استيراد ":"Imported ","الملف ليس نسخة احتياطية صالحة":"This file isn't a valid backup"};
 let cur="ar";const L=s=>cur==="en"&&EN[s]!=null?EN[s]:s;
 const MAR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],MEN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const DEMO=!window.claude&&/[?&]demo\b/.test(location.search);const LK=k=>DEMO?"demo_"+k:k;
+const ls={get(k){try{return JSON.parse(localStorage.getItem(LK(k)))}catch(e){return null}},set(k,v){try{localStorage.setItem(LK(k),JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(LK(k))}catch(e){}}};
 const pad=n=>String(n).padStart(2,"0");
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
 const fmt=iso=>{if(!iso)return"";const[y,m,d]=iso.split("-");return d+"/"+m+"/"+y};
@@ -138,7 +140,7 @@ const locKey=v=>{const m=normLoc(v).match(/^([A-Z]+)(\d+)$/);return m?[m[1].leng
 function nextLoc(recs){let Lt="A",n=0;recs.forEach(r=>{const m=normLoc(r.loc).match(/^([A-Z]+)(\d+)$/);if(!m)return;const l=m[1],k=+m[2];
   if(l.length>Lt.length||(l.length===Lt.length&&l>Lt)){Lt=l;n=k}else if(l===Lt&&k>n)n=k});return Lt+(n+1)}
 // ---- on-device papers (IndexedDB), used when the page runs outside claude.ai
-const idb={p:null,open(){return this.p||(this.p=new Promise((ok,no)=>{const r=indexedDB.open("nol_docs",1);r.onupgradeneeded=()=>r.result.createObjectStore("b");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
+const idb={p:null,open(){return this.p||(this.p=new Promise((ok,no)=>{const r=indexedDB.open(DEMO?"nol_docs_demo":"nol_docs",1);r.onupgradeneeded=()=>r.result.createObjectStore("b");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
   async tx(mode,fn){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction("b",mode),req=fn(t.objectStore("b"));t.oncomplete=()=>ok(req&&req.result);t.onerror=()=>no(t.error)})}};
 const blobUrls=new Map();
 const docUrl=id=>blobUrls.get(id)||"/_blob/"+id;
@@ -311,15 +313,16 @@ function Main({me,onOut,lang,setLang,init,snapRef}){
     <div class="hdr"><div class="hin">
       <span class="logo" aria-hidden="true">${Ico("CreditCardOutlined")}</span>
       <div class="ttl"><h1>${L("منظومة مخالفات بطاقات نول")}</h1><span class="en">NOL CARD VIOLATIONS MANAGEMENT SYSTEM</span></div>
-      <span class="sp"></span>
+      ${DEMO?html`<span class="demo">${L("نسخة تجريبية")}</span>`:null}<span class="sp"></span>
       <div class="hact">
         <${Segmented} size="small" className="lsw" value=${lang} onChange=${setLang} options=${[{label:html`<span title="عربي" aria-label="عربي">ع</span>`,value:"ar"},{label:html`<span title="English" aria-label="English">E</span>`,value:"en"}]}/>
         <${Badge} count=${old.length} size="small" offset=${[-4,4]}>
           <button type="button" class="bell" title=${L("بطاقات محجوزة أكثر من 30 يوم")} aria-label=${L("التنبيهات")} onClick=${()=>{setSt("old");goTo("recs")}}>${Ico("BellOutlined")}</button>
         <//>
-        <${Dropdown} trigger=${["click"]} placement=${lang==="en"?"bottomRight":"bottomLeft"} menu=${{onClick:({key})=>{if(key==="out")onOut();else if(key==="users")setUsersOpen(true)},items:[
+        <${Dropdown} trigger=${["click"]} placement=${lang==="en"?"bottomRight":"bottomLeft"} menu=${{onClick:({key})=>{if(key==="reset")resetDemo();else if(key==="out")onOut();else if(key==="users")setUsersOpen(true)},items:[
             {key:"me",disabled:true,label:html`<div style=${{lineHeight:1.4}}><b>${me.name}</b><br/><small class="ltr">${me.no}</small> · <small>${me.admin?L("مدير النظام"):L("مستخدم")}</small></div>`},{type:"divider"},
             ...(me.admin?[{key:"users",icon:Ico("TeamOutlined"),label:L("إدارة المستخدمين")}]:[]),
+            ...(DEMO?[{key:"reset",icon:Ico("ReloadOutlined"),label:L("إعادة البيانات التجريبية")}]:[]),
             {key:"out",icon:Ico("LogoutOutlined"),danger:true,label:L("تسجيل الخروج")}]}}>
           <button type="button" className="user" aria-label=${userName}><span class="av">${userName.charAt(0)}</span><span class="un">${userName}</span>${Ico("DownOutlined")}</button>
         <//>
@@ -471,6 +474,7 @@ function Login({lang,setLang,onIn}){
           <${Typography.Title} level=${4} style=${{margin:0}}>${first?L("إنشاء حساب مدير النظام"):L("تسجيل الدخول")}<//>
           <${Segmented} size="small" className="lsw" value=${lang} onChange=${setLang} options=${[{label:"ع",value:"ar"},{label:"E",value:"en"}]}/>
         <//>
+        ${DEMO?html`<${Alert} type="warning" showIcon style=${{marginBottom:14}} message=${L("نسخة تجريبية")} description=${html`<div>${L("البيانات هنا تجريبية وغير حقيقية. اختر حساباً للدخول المباشر:")}<${Flex} gap=${8} wrap style=${{marginTop:10}}><${Button} type="primary" icon=${Ico("CrownOutlined")} onClick=${()=>onIn(getUsers()[0])}>${L("دخول كمدير النظام")}<//><${Button} icon=${Ico("UserOutlined")} onClick=${()=>onIn(getUsers()[1])}>${L("دخول كموظف")}<//><//><div style=${{marginTop:8,fontSize:12.5}}>${L("أو أدخل الرقم الوظيفي 1000 أو 2000 وكلمة المرور 1234")}</div></div>`}/>`:null}
         ${first?html`<${Alert} type="info" showIcon style=${{marginBottom:14}} message=${L("هذا أول دخول على هذا الجهاز. الحساب الذي تنشئه الآن يكون مدير النظام، ويستطيع إضافة المستخدمين.")}/>`:null}
         <${Form} form=${form} layout="vertical" requiredMark=${false} onFinish=${go}>
           ${first?html`<${Form.Item} name="name" label=${L("الاسم")} rules=${[{required:true,whitespace:true,message:L("يرجى إدخال الاسم")}]}><${Input} size="large" autoComplete="name"/><//>`:null}
@@ -509,19 +513,38 @@ function Users({open,onClose,me}){
     <//>
   <//>`}
 
+async function seedDemo(){
+  if(!DEMO||ls.get("nol_users"))return;
+  const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+  ls.set("nol_users",[{name:"مدير النظام",no:"1000",h:await pwHash("1000","1234"),admin:true},{name:"موظف تجريبي",no:"2000",h:await pwHash("2000","1234"),admin:false}]);
+  const by={name:"مدير النظام",id:"1000"};
+  const S=[
+    ["A1","3101","Khalid Saeed","5012 3344 1122","Silver","Khalid Saeed","Emirates ID","784198800000011","","Emirates ID","",3,null,""],
+    ["A2","3102","Fatima Ali","5012 7788 9900","Blue (Personal)","Fatima Ali","Emirates ID","784199100000022","Mariam Ali","Emirates ID","784200500000033",9,null,"البطاقة مستخدمة من فرد آخر من العائلة"],
+    ["A3","3215","Ravi Kumar","5012 4455 6677","Gold","Ravi Kumar","Passport","P1234567","Suresh Kumar","Passport","P7654321",36,null,""],
+    ["B1","3101","Khalid Saeed","5012 9988 7766","Red (Ticket)","Khalid Saeed","Emirates ID","784198800000011","","Emirates ID","",48,null,"تكرار المخالفة"],
+    ["B2","3320","Omar Hassan","5012 1212 3434","Silver","Sara Khan","Emirates ID","784199000000044","Omar Hassan","Emirates ID","784198700000055",64,null,""],
+    ["B3","3402","John Smith","5012 5656 7878","Blue (Personal)","John Smith","Passport","N9876543","","Passport","",95,null,""],
+    ["C1","3215","Ravi Kumar","5012 2323 4545","Silver","Ravi Kumar","Passport","P1234567","","Passport","",20,8,""],
+    ["C2","3511","Aisha Rashed","5012 6767 8989","Gold","Aisha Rashed","Emirates ID","784199300000066","","Emirates ID","",55,40,"تم التسليم لصاحبة البطاقة"],
+    ["C3","3620","Mohammed Noor","5012 1010 2020","Silver","Mohammed Noor","Emirates ID","784198500000077","","Emirates ID","",120,100,""],
+    ["D1","3702","Ali Yousef","5012 3030 4040","Blue (Personal)","Ali Yousef","Emirates ID","784199500000088","Hamad Yousef","Emirates ID","784200800000099",150,130,""]];
+  ls.set("nol_recs",S.map((s,i)=>({id:"demo"+i,at:new Date().toISOString(),by,docs:[],loc:s[0],empNo:s[1],empName:s[2],nolNo:s[3],nolType:s[4],owner:s[5],idType:s[6],idNo:s[7],cardUser:s[8],userIdType:s[9],userIdNo:s[10],violDate:ago(s[11]),recvDate:s[12]==null?"":ago(s[12]),notes:s[13]})));
+}
+function resetDemo(){["nol_users","nol_recs","nol_session"].forEach(ls.del);location.reload()}
 function Root({init}){
   let saved="ar";try{saved=localStorage.getItem("nol_lang")==="en"?"en":"ar"}catch(e){}
   const[lang,setLangS]=useState(init.lang||saved);cur=lang;const dark=useDark();const snapRef=useRef(null);
   const setLang=l=>{setLangS(l);try{localStorage.setItem("nol_lang",l)}catch(e){}};
   const[me,setMe]=useState(()=>{const s=ls.get("nol_session");return s&&getUsers().find(u=>u.no===s.no)||null});
-  const signIn=u=>{ls.set("nol_session",{no:u.no});setMe(u)};const signOut=()=>{try{localStorage.removeItem("nol_session")}catch(e){}setMe(null)};
+  const signIn=u=>{ls.set("nol_session",{no:u.no});setMe(u)};const signOut=()=>{ls.del("nol_session");setMe(null)};
   useEffect(()=>{const r=document.documentElement;r.lang=lang;r.dir=lang==="en"?"ltr":"rtl";document.title=L("سجل مخالفات بطاقات نول")},[lang]);
   useEffect(()=>{window.claude?.hot?.snapshot?.(()=>snapRef.current?snapRef.current():{})},[]);
   return html`<${ConfigProvider} direction=${lang==="en"?"ltr":"rtl"} locale=${LOCALES[lang]}
     theme=${{algorithm:dark?theme.darkAlgorithm:theme.defaultAlgorithm,token:{colorPrimary:"#2563eb",colorLink:"#2563eb",fontFamily:FONT,borderRadius:10,fontSize:15,controlHeight:40}}}>
     <${App}>${me?html`<${Main} key=${me.no} me=${me} onOut=${signOut} lang=${lang} setLang=${setLang} init=${init} snapRef=${snapRef}/>`:html`<${Login} lang=${lang} setLang=${setLang} onIn=${signIn}/>`}<//><//>`}
 
-const start=d=>ReactDOM.createRoot(document.getElementById("root")).render(html`<${Root} init=${d||{}}/>`);
+const start=d=>seedDemo().catch(()=>{}).then(()=>ReactDOM.createRoot(document.getElementById("root")).render(html`<${Root} init=${d||{}}/>`));
 const hot=window.claude?.hot;hot?.ready?hot.ready(start):start(hot?.data??{});
 }});
 </script>
